@@ -217,3 +217,65 @@
 .phone[data-spacing-system="v322"] .nx-catalog-empty button{min-height:44px;border:0;border-radius:22px;background:var(--nx339-control);color:var(--nx339-control-ink);padding:8px 16px;font-weight:700}
 .phone[data-spacing-system="v322"] :is(.nx-category-rail button,.nx-catalog-results button,.nx-catalog-empty button):focus-visible{outline:2px solid var(--nx337-focus);outline-offset:-2px}
 @media(prefers-reduced-motion:reduce){.phone[data-spacing-system="v322"] .nx-category-rail button{transition:none!important;transform:none}}
+
+/* V3.41 – evidence-led visual rhythm. Decorative depth is a sibling of the
+   scroller, not a second scrolling background; all content stays readable. */
+.phone[data-spacing-system="v322"]{
+ --nx341-depth:rgba(179,213,115,.23);--nx341-separator:rgba(42,66,45,.15);
+ --nx341-section-ink:#273a2b;--nx341-subtitle:#526357;
+ --nx-scroll-depth:0;--nx-scroll-progress:0;
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx341-depth:rgba(132,190,114,.19);--nx341-separator:rgba(189,221,185,.22);
+ --nx341-section-ink:#edf4e8;--nx341-subtitle:#c1d0c4;
+}
+.phone[data-spacing-system="v322"] .nx-depth-light{
+ position:absolute;z-index:0;pointer-events:none;inset:0 0 auto;height:278px;overflow:hidden;
+}
+.phone[data-spacing-system="v322"] .nx-depth-light::before{
+ content:"";position:absolute;top:-30px;left:-32px;width:76%;height:225px;
+ background:radial-gradient(ellipse at 38% 32%,var(--nx341-depth),transparent 70%);
+ transform:translate3d(calc(var(--nx-scroll-depth)*12px),calc(var(--nx-scroll-depth)*-18px),0);
+}
+.phone[data-spacing-system="v322"] .nx-scroll-progress{
+ display:none;position:absolute;left:var(--nr-gutter);right:var(--nr-gutter);bottom:-2px;height:2px;pointer-events:none;
+ background:var(--nx341-separator);border-radius:2px;transform-origin:left center;
+ opacity:calc(var(--nx-scroll-edge)*.8);
+}
+.phone[data-spacing-system="v322"] .nx-scroll-progress::after{
+ content:"";position:absolute;inset:0;background:#83a75f;transform:scaleX(var(--nx-scroll-progress));transform-origin:left center;border-radius:2px;
+}
+.phone[data-spacing-system="v322"][data-page-theme="ads"] .nx-scroll-progress,
+.phone[data-spacing-system="v322"][data-page-theme="expenses"] .nx-scroll-progress{display:block}
+.phone[data-spacing-system="v322"] .page-header p{font-size:13px;color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] .page-header small{font-size:11px;letter-spacing:.035em}
+.phone[data-spacing-system="v322"] .section-title h2{font-size:16px;letter-spacing:-.025em}
+.phone[data-spacing-system="v322"] .week .day-cell .nx-week-amount{
+ color:var(--nx341-section-ink);font:650 clamp(9px,2.65cqw,10px)/1.2 "DM Sans",sans-serif;
+ font-variant-numeric:tabular-nums;letter-spacing:-.025em;white-space:nowrap;
+}
+.phone[data-spacing-system="v322"] .week .day-cell.inactive .nx-week-amount{color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] #homePage .week .day-cell{gap:3px;min-height:56px}
+.phone[data-spacing-system="v322"] .week .week-title em,.phone[data-spacing-system="v322"] .week-source{font-size:11px}
+.phone[data-spacing-system="v322"] .money-insight .insight-explain{font-size:12px;line-height:1.35}
+.phone[data-spacing-system="v322"] .money-insight .insight-footer{font-size:11px}
+.phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .copy>small{font-size:12px;line-height:1.35}
+.phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .amount{font-size:13px}
+.phone[data-spacing-system="v322"] .review-copy p{font-size:13px}
+.phone[data-spacing-system="v322"] :is(.review-glyph,.transaction-symbol,.insight-mark,.offer-icon) svg{
+ stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;
+}
+.phone[data-spacing-system="v322"] .nx-discovery-page>.page-header{padding-bottom:8px}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-catalog{margin-top:6px;margin-bottom:16px}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-catalog-heading{margin-bottom:8px}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-product h3{font-size:14px;font-weight:700;line-height:1.3}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-product-price small{font-size:12px}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-product-price strong{font-size:clamp(17px,5cqw,21px);font-weight:650}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-catalog-status{margin-top:16px}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"] .expenses-page .category.category-v29,
+.phone[data-spacing-system="v322"][data-ui-theme="dark"][data-page-theme] :is(.week,.review-item,.offer-card,.calendar-surface,.transactions){
+ border-color:var(--nx341-separator);
+}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .nx-depth-light::before{transform:none!important}
+}
