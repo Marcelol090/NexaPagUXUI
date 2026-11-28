@@ -4,7 +4,7 @@ for(const width of [320,390,430,1440]){
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   await page.setViewportSize({width,height:844});
   await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/v2.html');
-  await expect(page).toHaveTitle(/V3\.43/);
+  await expect(page).toHaveTitle(/V3\.44/);
   const phone=page.locator('.phone'),dock=page.locator('#dock');
   for(const theme of ['light','dark']){
    if(await phone.getAttribute('data-ui-theme')!==theme)await page.locator('#themeToggle').click();
@@ -18,7 +18,7 @@ for(const width of [320,390,430,1440]){
     expect(await phone.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toBe(field);
     const geometry=await dock.evaluate(el=>({dock:el.getBoundingClientRect().height,glyph:el.querySelector('button svg').getBoundingClientRect().width,targets:[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)}));
     expect(geometry.dock).toBe(62);expect(geometry.glyph).toBeCloseTo(23,0);expect(Math.min(...geometry.targets)).toBeGreaterThanOrEqual(48);
-    const surface=tab==='home'?'.week':tab==='expenses'?'.spending-chart':tab==='ads'?'.offer-card':tab==='review'?'.review-item':null;
+    const surface=tab==='home'?'.week':tab==='expenses'?'.spending-chart':tab==='ads'?'.offer-card':tab==='review'?'.nx-review-queue':null;
     if(surface)await expect.poll(()=>page.locator(surface).first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(color);
     if(width===390)await phone.screenshot({path:info.outputPath(theme+'-'+tab+'.png'),animations:'disabled'});
     await page.locator('#scroller').evaluate(el=>el.scrollTop=0);
