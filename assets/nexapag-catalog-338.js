@@ -29,7 +29,7 @@ const countText=n=>n+' '+(n===1?'exemplo':'exemplos')+'. Valores simulados; nenh
 export function catalogMarkup(budget){
  const cards=order().map(p=>{
   const src=illustration(p.art);
-  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(!matches(p,budget)?' hidden':'')+'><div class="nx-product-media">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>'+svg('image')+'<span>Imagem indisponível</span></span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small><small data-catalog-result hidden></small></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta '+svg('arrow-up-right')+'</button></article>';
+  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(!matches(p,budget)?' hidden':'')+'><div class="nx-product-media" data-media-kind="'+(src?'illustration':'missing')+'">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image><span class="nx352-media-label">Ilustração</span>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>'+svg('image')+'<span>Imagem indisponível</span></span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small><small data-catalog-result hidden></small><span class="nx352-budget-track" aria-hidden="true" style="--nx352-budget-share:'+Math.min(100,p.price/Math.max(1,budget)*100)+'%;--nx352-budget-tone:'+(p.price>budget?'over':'within')+'"><i></i></span></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta '+svg('arrow-up-right')+'</button></article>';
  }).join('');
  const count=fixtures.filter(p=>matches(p,budget)).length;
  return '<section class="nx-catalog" data-budget="'+budget+'" aria-labelledby="catalogHeading">'+
@@ -78,5 +78,5 @@ export function handleCatalogClick(target){
 }
 export function handleCatalogImageError(event){
  const img=event.target;if(!(img instanceof HTMLImageElement)||!img.hasAttribute('data-catalog-image'))return;
- img.hidden=true;const fallback=img.parentElement?.querySelector('[data-image-fallback]');if(fallback)fallback.hidden=false;
+ img.hidden=true;img.parentElement?.setAttribute('data-media-kind','missing');const fallback=img.parentElement?.querySelector('[data-image-fallback]');if(fallback)fallback.hidden=false;
 }

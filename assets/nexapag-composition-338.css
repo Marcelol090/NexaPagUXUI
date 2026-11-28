@@ -706,3 +706,49 @@
 .phone[data-spacing-system="v322"] .wd-empty strong,.phone[data-spacing-system="v322"] .wd-all{font-weight:600}
 .phone[data-spacing-system="v322"] .wd-all svg{width:16px;height:16px;stroke-width:1.5}
 .phone[data-spacing-system="v322"] :is(.wd-icon,.wd-dots button,.wd-all,.wallet-live-card):focus-visible{outline:2px solid var(--nx337-focus);outline-offset:2px}
+
+/* V3.49 — analytical modes, one dataset and stable semantic controls */
+.phone[data-spacing-system="v322"] .nx349-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;border-radius:13px;background:var(--nx343-sheet-fact);border:1px solid var(--nx343-sheet-line)}
+.phone[data-spacing-system="v322"] .nx349-modes button{min-height:44px;border:0;border-radius:10px;background:transparent;color:var(--nx343-sheet-muted);font:600 11px/1.3 "DM Sans",sans-serif;padding:4px 2px}
+.phone[data-spacing-system="v322"] .nx349-modes button[aria-pressed="true"]{background:var(--nx343-sheet-action);color:var(--nx343-sheet-action-ink)}
+.phone[data-spacing-system="v322"] .nx349-chart-options[data-mode="mix"]{display:none}
+.phone[data-spacing-system="v322"] :is(.nx349-radial,.nx349-compare,.nx-category-distribution)[hidden]{display:none}
+.phone[data-spacing-system="v322"] .nx349-radial{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px}
+.phone[data-spacing-system="v322"] .nx349-radial svg{width:100%;max-width:146px;justify-self:center;overflow:visible}
+.phone[data-spacing-system="v322"] .nx349-ring-caption{font:500 9px "DM Sans",sans-serif;text-anchor:middle;fill:var(--nx343-sheet-muted);letter-spacing:.07em}
+.phone[data-spacing-system="v322"] .nx349-ring-value{font:650 19px Manrope,sans-serif;text-anchor:middle;fill:var(--nx343-sheet-ink)}
+.phone[data-spacing-system="v322"] .nx349-radial>div{display:grid;gap:4px;color:var(--nx343-sheet-ink)}
+.phone[data-spacing-system="v322"] .nx349-radial strong{font:600 13px/1.35 "DM Sans",sans-serif}
+.phone[data-spacing-system="v322"] .nx349-radial span,.phone[data-spacing-system="v322"] .nx349-compare>small{font:500 11px/1.35 "DM Sans",sans-serif;color:var(--nx343-sheet-muted)}
+.phone[data-spacing-system="v322"] .nx349-radial b{font:650 24px/1.2 Manrope,sans-serif;letter-spacing:-.04em}
+.phone[data-spacing-system="v322"] .nx349-compare{display:grid;gap:4px}
+.phone[data-spacing-system="v322"] .nx349-compare button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 8px;align-items:center;min-height:44px;padding:4px 0;border:0;background:none;color:var(--nx343-sheet-ink);font:500 12px/1.3 "DM Sans",sans-serif;text-align:left}
+.phone[data-spacing-system="v322"] .nx349-compare b{font-weight:650;font-variant-numeric:tabular-nums}
+.phone[data-spacing-system="v322"] .nx349-compare i{grid-column:1/-1;height:7px;border-radius:5px;background:var(--nx343-sheet-fact);overflow:hidden}
+.phone[data-spacing-system="v322"] .nx349-compare em{display:block;height:100%;border-radius:inherit}
+.phone[data-spacing-system="v322"] :is(.nx349-modes,.nx349-compare) button:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:2px}
+/* V3.51 — clean static vector portraits with matched optical bounds; legacy film remains a replay */
+.phone[data-spacing-system="v322"] .category-morph .category-morph-final{filter:drop-shadow(0 2px 3px rgba(32,37,29,.12))}
+.phone[data-spacing-system="v322"] .category-morph.has-fallback .category-morph-glyph svg{stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
+/* V3.52 — clearly labelled demonstration imagery; shared budget reference */
+.phone[data-spacing-system="v322"] .nx352-media-label{position:absolute;left:6px;bottom:6px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.91);color:#425246;font:500 9px/1.2 "DM Sans",sans-serif;pointer-events:none}
+.phone[data-spacing-system="v322"] .nx-product-media[data-media-kind="missing"] .nx352-media-label{display:none}
+.phone[data-spacing-system="v322"] .nx352-budget-track{height:4px;width:100%;display:block;border-radius:4px;overflow:hidden;background:var(--nx343-sheet-line);margin-top:4px}
+.phone[data-spacing-system="v322"] .nx352-budget-track i{display:block;height:100%;width:var(--nx352-budget-share);background:#63895f;border-radius:inherit}
+.phone[data-spacing-system="v322"] .nx352-budget-track[style*="over"] i{background:#c56e5e}
+.phone[data-spacing-system="v322"] .nx-product-price small{line-height:1.4}
+/* V3.53 — reversible decorative parallax only; no moving financial values */
+.phone[data-spacing-system="v322"] .nx-depth-light{transform:translate3d(0,calc(var(--nx353-parallax,0)*-12px),0);pointer-events:none}
+.phone[data-spacing-system="v322"] .nx-scroll-progress{transform-origin:left center;transform:scaleX(var(--nx-scroll-progress,0))}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .nx-depth-light{transform:none!important}
+}
+/* V3.54 — semantic aliases for new modules, keep existing cascade contracts */
+.phone[data-spacing-system="v322"]{
+ --nx354-radius-reading:22px;--nx354-radius-control:12px;--nx354-target:44px;
+ --nx354-gap-related:var(--nx345-related);--nx354-gap-peer:var(--nx345-gutter);
+ --nx354-padding:var(--nx345-pad);--nx354-section:var(--nx345-section);
+ --nx354-ink:var(--nx343-sheet-ink);--nx354-muted:var(--nx343-sheet-muted);
+}
+.phone[data-spacing-system="v322"] .nx349-modes button,.phone[data-spacing-system="v322"] .nx349-compare button{min-height:var(--nx354-target)}
+.phone[data-spacing-system="v322"] .nx-category-summary{border-radius:var(--nx354-radius-reading);padding:var(--nx354-padding)}
