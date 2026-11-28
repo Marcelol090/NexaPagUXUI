@@ -499,3 +499,85 @@
 @supports(grid-template-rows:subgrid){
  .phone[data-spacing-system="v322"] .nx-product-grid .nx-product:not([hidden]){grid-row:span 4;grid-template-rows:subgrid;row-gap:8px}
 }
+
+/* V3.46 — composition of the header, functional card and wallet module.
+   One common semantic rail; keep the physical stack's transforms unchanged. */
+.phone[data-spacing-system="v322"]{
+ --nx335-pad:var(--nx345-pad);--nx335-gap:var(--nx345-gutter);--nx335-section:var(--nx345-section);
+ --nx346-caption:11px;--nx346-inline:12px;--nx346-leading:1.4;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .screen-page>.page-header{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:4px;padding:8px 0 16px;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .screen-page>.page-header>small{
+ display:block;margin:0;font-size:11px;line-height:1.35;font-weight:600;letter-spacing:.035em;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .screen-page>.page-header h1{
+ margin:0;min-width:0;line-height:1.22;font-weight:600;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .screen-page>.page-header p{
+ margin:0;font-size:13px;line-height:1.5;font-weight:400;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .page-header-row{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--nx345-related);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .page-header-row .page-header-action{
+ min-height:44px;padding-inline:12px;font-weight:600;justify-self:end;
+}
+.phone[data-spacing-system="v322"] .nx-discovery-page>.nx-catalog{margin-top:0}
+.phone[data-spacing-system="v322"] .nx-discovery-page .nx-catalog-heading{
+ gap:8px;align-items:baseline;margin-bottom:8px;
+}
+.phone[data-spacing-system="v322"] .wallet-intro{
+ margin:0 0 8px;min-height:28px;gap:8px;align-items:center;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .wallet-live{
+ margin:0 0 24px;padding:var(--nx345-pad);
+ border-radius:22px;box-shadow:var(--nx340-soft-shadow);
+}
+.phone[data-spacing-system="v322"] .wallet-live-heading{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px;
+}
+.phone[data-spacing-system="v322"] .wallet-live-eyebrow{
+ font:600 10px/1.35 "DM Sans",sans-serif;letter-spacing:.065em;color:var(--nx341-subtitle);
+}
+.phone[data-spacing-system="v322"] .wallet-live-heading h3{
+ font:600 15px/1.35 var(--nx342-heading);letter-spacing:-.035em;margin:4px 0 0;
+}
+.phone[data-spacing-system="v322"] .wallet-live-count{
+ font:650 15px/1.35 Manrope,sans-serif;letter-spacing:-.025em;font-variant-numeric:tabular-nums;
+}
+.phone[data-spacing-system="v322"] .wallet-live-count span{font-size:11px;font-weight:500;color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] .wallet-live-instruction{
+ font:400 12px/1.45 "DM Sans",sans-serif;margin:6px 0 0;color:var(--nx341-subtitle);
+}
+/* Keep expanded card clearance: reduce only redundant outer scene margin,
+   not the scene's physical coordinate space or card travel. */
+.phone[data-spacing-system="v322"] .wallet-live-scene{margin-block-start:0}
+.phone[data-spacing-system="v322"] .wallet-live-selection{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;padding-top:12px;
+}
+.phone[data-spacing-system="v322"] .wallet-live-selection-copy{gap:3px}
+.phone[data-spacing-system="v322"] .wallet-live-selection-copy small{
+ font:500 11px/1.35 "DM Sans",sans-serif;color:var(--nx341-subtitle);
+}
+.phone[data-spacing-system="v322"] .wallet-live-selection-copy strong{
+ font:650 14px/1.35 Manrope,sans-serif;letter-spacing:-.025em;white-space:normal;overflow-wrap:normal;
+}
+.phone[data-spacing-system="v322"] .wallet-live-selection-copy span{
+ font:500 11px/1.35 "DM Sans",sans-serif;color:var(--nx341-subtitle);
+}
+.phone[data-spacing-system="v322"] .wallet-live-details{
+ min-height:44px;font:600 11px/1.25 "DM Sans",sans-serif;padding:8px 10px;
+}
+.phone[data-spacing-system="v322"] .wallet-live-navigation{margin-top:8px;gap:8px}
+.phone[data-spacing-system="v322"] .wallet-live-announcement{
+ font:500 11px/1.35 "DM Sans",sans-serif;color:var(--nx341-subtitle);margin:4px 0 0;
+}
+.phone[data-spacing-system="v322"] .wallet-secondary-title{margin-inline:0}
+.phone[data-spacing-system="v322"] .wallet-page .wallet-grid{
+ column-gap:var(--nx345-gutter);padding-inline:0;
+}
+.phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .copy>strong{font-weight:600}
+.phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .copy>small{font-weight:400}
+.phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .amount{font-weight:650;font-variant-numeric:tabular-nums}

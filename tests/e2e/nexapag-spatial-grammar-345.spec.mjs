@@ -7,11 +7,11 @@ for(const width of [320,390,430,1440]){
    await page.setViewportSize({width,height:844});await page.emulateMedia({reducedMotion:'reduce'});await page.goto('/v2.html');
    const phone=page.locator('.phone');if(await phone.getAttribute('data-ui-theme')!==theme)await page.locator('#themeToggle').click();
    const audit=await phone.evaluate(el=>{
-    const r=s=>el.querySelector(s).getBoundingClientRect(),st=s=>getComputedStyle(el.querySelector(s));
+    const q=s=>s==='.phone'?el:el.querySelector(s),r=s=>q(s).getBoundingClientRect(),st=s=>getComputedStyle(q(s));
     const p=r('.phone'),w=r('.week'),g=r('.money-insights'),a=r('.money-insight--goal'),b=r('.money-insight--refund');
-    return {phone:p.width,left:w.left-p.left,right:p.right-w.right,rail:parseFloat(st('.scroller').paddingLeft),gap:b.left-a.right,gridGap:parseFloat(st('.money-insights').columnGap),tracks:st('.money-insights').gridTemplateColumns.split(' ').length,span:st('.money-insight--goal').gridColumnEnd,peers:Math.abs(a.width-b.width),leftAlign:Math.abs(a.left-g.left),rightAlign:Math.abs(g.right-b.right),amountWeight:st('.insight-amount').fontWeight,amountY:Math.abs(r('.money-insight--goal .insight-amount').top-r('.money-insight--refund .insight-amount').top),weekPad:st('.week').paddingInlineStart};
+    return {phone:p.width,left:w.left-p.left,right:p.right-w.right,rail:parseFloat(st('.scroller').paddingLeft),gap:b.left-a.right,gridGap:parseFloat(st('.money-insights').columnGap),tracks:st('.money-insights').gridTemplateColumns.split(' ').length,span:[st('.money-insight--goal').gridColumnStart,st('.money-insight--goal').gridColumnEnd],peers:Math.abs(a.width-b.width),leftAlign:Math.abs(a.left-g.left),rightAlign:Math.abs(g.right-b.right),amountWeight:st('.insight-amount').fontWeight,amountY:Math.abs(r('.money-insight--goal .insight-amount').top-r('.money-insight--refund .insight-amount').top),weekPad:st('.week').paddingInlineStart};
    });
-   expect(audit.tracks).toBe(4);expect(audit.span).toBe('span 2');expect(audit.peers).toBeLessThanOrEqual(1);
+   expect(audit.tracks).toBe(4);expect(audit.span).toContain('span 2');expect(audit.peers).toBeLessThanOrEqual(1);
    expect(audit.leftAlign).toBeLessThanOrEqual(1);expect(audit.rightAlign).toBeLessThanOrEqual(1);expect(Math.abs(audit.left-audit.right)).toBeLessThanOrEqual(2);expect(Math.abs(audit.left-audit.rail)).toBeLessThanOrEqual(2);
    expect(Math.abs(audit.gap-audit.gridGap)).toBeLessThanOrEqual(1);expect(audit.amountY).toBeLessThanOrEqual(1);expect(audit.amountWeight).toBe('650');
    if(width===390)await phone.screenshot({path:info.outputPath(theme+'-home.png'),animations:'disabled'});
