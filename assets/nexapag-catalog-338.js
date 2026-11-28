@@ -22,7 +22,7 @@ let budgetOnly=false;
 export function catalogMarkup(budget){
  const cards=fixtures.map(p=>{
   const src=illustration(p.art);
-  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(budgetOnly&&p.price>budget?' hidden':'')+'><div class="nx-product-media">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>Imagem indisponível</span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta</button></article>';
+  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(budgetOnly&&p.price>budget?' hidden':'')+'><div class="nx-product-media">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>Imagem indisponível</span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small><small data-catalog-result hidden></small></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta</button></article>';
  }).join('');
  return '<section class="nx-catalog" data-budget="'+budget+'" aria-labelledby="catalogHeading"><div class="nx-catalog-heading"><h2 id="catalogHeading">Catálogo de teste</h2><span>Prévia · sem ofertas reais</span></div><button type="button" class="nx-budget-switch" role="switch" aria-checked="'+budgetOnly+'" aria-controls="catalogGrid"><span><strong>Somente dentro da meta</strong><small>Disponível na semana: '+format(budget)+'</small></span><span class="nx-switch-track" aria-hidden="true"><i></i></span></button><div class="nx-product-grid" id="catalogGrid">'+cards+'</div><p class="nx-catalog-note" id="catalogEmpty" hidden>Não há itens dentro do limite.</p><p class="nx-catalog-note" role="status" id="catalogCount">'+fixtures.filter(p=>!budgetOnly||p.price<=budget).length+' exemplos. Valores simulados; nenhuma compra ou redirecionamento.</p><p class="nx-catalog-note" id="catalogComparison" role="status" hidden></p></section>';
 }
@@ -35,14 +35,14 @@ export function handleCatalogClick(target){
   root.querySelectorAll('.nx-product').forEach(card=>{card.hidden=budgetOnly&&Number(card.dataset.price)>budget;if(!card.hidden)count++});
   root.querySelector('#catalogEmpty').hidden=count!==0;
   root.querySelector('#catalogCount').textContent=count+' exemplos. Valores simulados; nenhuma compra ou redirecionamento.';
-  root.querySelector('#catalogComparison').hidden=true;return true;
+  root.querySelector('#catalogComparison').hidden=true;root.querySelectorAll('[data-catalog-result]').forEach(el=>{el.hidden=true;el.textContent=''});return true;
  }
  const button=target.closest('[data-catalog-compare]');
  if(button){
   const p=fixtures.find(x=>x.id===button.dataset.catalogCompare);if(!p)return false;
   const left=budget-p.price,output=root.querySelector('#catalogComparison');
   output.textContent=p.name+': '+(left>=0?format(left)+' permaneceriam na meta semanal.':format(-left)+' acima da meta semanal.')+' Simulação, sem compra.';
-  output.hidden=false;return true;
+  output.hidden=false;root.querySelectorAll('[data-catalog-result]').forEach(el=>{el.hidden=true;el.textContent=''});const inline=button.closest('.nx-product').querySelector('[data-catalog-result]');inline.textContent=left>=0?format(left)+' restantes':format(-left)+' acima da meta';inline.hidden=false;return true;
  }
  return false;
 }
