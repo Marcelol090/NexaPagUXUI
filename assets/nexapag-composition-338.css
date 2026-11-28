@@ -34,7 +34,7 @@
 }
 .phone[data-spacing-system="v322"] .chips.expense-periods .chip{min-width:0;min-height:44px;white-space:normal;line-height:1.25}
 .phone[data-spacing-system="v322"] .carousel-viewport:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:-3px}
-.phone[data-spacing-system="v322"] .carousel-dots button{min-height:44px;min-width:32px}
+.phone[data-spacing-system="v322"] .carousel-dots button:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:-2px}
 .phone[data-spacing-system="v322"] .scroller{overscroll-behavior-y:contain;scroll-behavior:auto}
 /* Catalog: its own grid and content-image surface, not a glass filter over photos. */
 .phone[data-spacing-system="v322"] .nx-catalog{container-type:inline-size;margin:24px 0;min-width:0;color:var(--nx338-text)}
@@ -71,3 +71,6 @@
 @media(prefers-reduced-motion:reduce){
  .phone[data-spacing-system="v322"] :is(.nx-switch-track,.nx-switch-track i,.nx-product button){transition:none!important}
 }
+
+.phone[data-spacing-system="v322"] .nx-product-price [data-catalog-result]{color:var(--nx338-text);border-top:1px solid var(--nx338-line);padding-top:6px;margin-top:3px}
+.phone[data-spacing-system="v322"] .nx-catalog #catalogComparison:not([hidden]){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
