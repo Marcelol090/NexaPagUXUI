@@ -752,3 +752,10 @@
 }
 .phone[data-spacing-system="v322"] .nx349-modes button,.phone[data-spacing-system="v322"] .nx349-compare button{min-height:var(--nx354-target)}
 .phone[data-spacing-system="v322"] .nx-category-summary{border-radius:var(--nx354-radius-reading);padding:var(--nx354-padding)}
+
+/* Final audit: the ring readout is exact, not a rounded monetary surrogate. */
+.phone[data-spacing-system="v322"] .nx349-ring-value{font-size:14px;letter-spacing:-.035em}
+.phone[data-spacing-system="v322"] .wallet-detail324 .wd-metrics>div{
+ border-radius:0;box-shadow:none;background:transparent;border:0;
+}
+.phone[data-spacing-system="v322"] .wallet-detail324 .wd-metrics>div+div{border-left:1px solid var(--wd-line)}

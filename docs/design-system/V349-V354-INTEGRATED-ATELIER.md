@@ -12,3 +12,6 @@ Explicit illustration label and provenance state; missing media remains honest. 
 Reversible scroll-linked decorative depth translation capped at 12px, fixed background and financial content stay put, reduced-motion override. Existing CSS/WAAPI timelines preserved. https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Scroll-driven_animations/Timelines
 ## V3.54 Design System Consolidation
 Semantic aliases for radius, padding, gutters, section rhythm, focus targets, ink/muted. No destructive removal of legacy CSS; migration limited to new modules. Source design tokens are NexaPag decisions, not extracted Figma measurements. Eight integrated Playwright cases, four widths/two themes, capture new states. Retain previous 240 tests. No Figma/native edits, live feed or production merge. Browser validation required.
+
+## V3.48 capture follow-through
+Four real wallet screenshots from the successful run were inspected in light/dark. The unified artwork is present in stack and detail. Inner metrics still appear visually framed in the captures; explicitly remove nested elevation and rounding again at detail scope. The ring uses exact BRL value. Keep the existing legend jump locator distinct from comparison row action to avoid hidden duplicate targets. Add direct comparison drill-down regression assertion.
