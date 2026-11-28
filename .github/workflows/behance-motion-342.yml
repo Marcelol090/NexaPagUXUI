@@ -1,0 +1,25 @@
+name: Reference motion playback audit
+on:
+  push:
+    branches: [research/behance-source-audit-342]
+    paths: ['research/behance-342/motion.mjs', '.github/workflows/behance-motion-342.yml']
+permissions:
+  contents: read
+jobs:
+  playback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: node research/behance-342/motion.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: behance-motion-playback-342
+          path: motion-output/
+          retention-days: 1
