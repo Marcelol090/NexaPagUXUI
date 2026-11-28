@@ -1554,6 +1554,15 @@ function walletDetailMarkup324(){
 }
 function syncWalletDetail324(id,scroll=true,animated=false){
  const d=walletDetailState;if(!d||!walletBanks[id])return;
+ const track=d.layer.querySelector('.wd-carousel'),target=track.querySelector('[data-wd-card="'+id+'"]');
+ const wantsMotion=scroll&&animated&&!reducedMotion()&&target;
+ if(wantsMotion){
+  const x=track.scrollLeft+target.getBoundingClientRect().left+target.getBoundingClientRect().width/2-track.getBoundingClientRect().left-track.clientWidth/2;
+  d.pendingIndex=id;
+  track.scrollTo({left:x,behavior:'smooth'});
+  scheduleWalletSettle325(d);
+  return;
+ }
  d.index=id;state.card=id;
  const b=walletBanks[id],layer=d.layer;
  layer.querySelector('[data-wd-name]').textContent=b.n;
@@ -1563,12 +1572,10 @@ function syncWalletDetail324(id,scroll=true,animated=false){
  layer.querySelector('[data-wd-step="-1"]').disabled=id===0;
  layer.querySelector('[data-wd-step="1"]').disabled=id===walletBanks.length-1;
  layer.querySelectorAll('[data-wd-card]').forEach(el=>{const selected=Number(el.dataset.wdCard)===id;el.classList.toggle('is-current',selected);el.setAttribute('aria-current',selected?'true':'false')});
- const track=layer.querySelector('.wd-carousel'),target=track.querySelector('[data-wd-card="'+id+'"]');
  if(scroll&&target){
   const x=track.scrollLeft+target.getBoundingClientRect().left+target.getBoundingClientRect().width/2-track.getBoundingClientRect().left-track.clientWidth/2;
-  d.pendingIndex=animated&&!reducedMotion()?id:null;
-  track.scrollTo({left:x,behavior:animated&&!reducedMotion()?'smooth':'instant'});
-  if(d.pendingIndex!==null)scheduleWalletSettle325(d);
+  d.pendingIndex=null;
+  track.scrollTo({left:x,behavior:'instant'});
  }
 }
 
@@ -1601,10 +1608,20 @@ function walletOcclusion325(source,page){
  return Math.max(0,Math.min(.95,(from.bottom-seam)/Math.max(1,from.height)));
 }
 function bindWalletDrag325(d,track){
- track.addEventListener('scroll',()=>scheduleWalletSettle325(d),{passive:true});
- track.addEventListener('scrollend',()=>settleWallet325(d),{passive:true});
+ track.addEventListener('scroll',()=>{
+  if(walletDetailState!==d||d.opening||d.closing)return;
+  const current=closestWalletCard325(track);
+  if(current&&Number(current.dataset.wdCard)!==d.index)syncWalletDetail324(Number(current.dataset.wdCard),false);
+  scheduleWalletSettle325(d);
+ },{passive:true});
+ track.addEventListener('scrollend',()=>{
+  if(d.pendingIndex!==null&&Number(closestWalletCard325(track)?.dataset.wdCard)!==d.pendingIndex){scheduleWalletSettle325(d);return;}
+  settleWallet325(d);
+ },{passive:true});
  track.addEventListener('pointerdown',e=>{
-  if(e.pointerType!=='mouse'||e.button!==0||d.opening||d.closing)return;
+  if(d.opening||d.closing)return;
+  if(e.pointerType!=='mouse'){d.pendingIndex=null;return;}
+  if(e.button!==0)return;
   d.drag={id:e.pointerId,x:e.clientX,left:track.scrollLeft,moved:false};
  },{passive:true});
  track.addEventListener('pointermove',e=>{
@@ -1700,7 +1717,7 @@ document.getElementById('screen').addEventListener('click',e=>{
  if(e.target.closest('[data-wd-all]'))go('expenses');
  else{
   const step=e.target.closest('[data-wd-step]'),select=e.target.closest('[data-wd-select]'),card=e.target.closest('[data-wd-card]');
-  const id=step?Math.max(0,Math.min(walletBanks.length-1,walletDetailState.index+Number(step.dataset.wdStep))):select?Number(select.dataset.wdSelect):card?Number(card.dataset.wdCard):null;
+  const id=step?Math.max(0,Math.min(walletBanks.length-1,(walletDetailState.pendingIndex??walletDetailState.index)+Number(step.dataset.wdStep))):select?Number(select.dataset.wdSelect):card?Number(card.dataset.wdCard):null;
   if(id!==null)syncWalletDetail324(id,true,true);
  }
 },true);
@@ -1708,7 +1725,7 @@ document.addEventListener('keydown',e=>{
  if(!walletDetailState)return;
  if(e.key==='Escape'){e.preventDefault();e.stopImmediatePropagation();closeWalletDetail324();}
  else if(['ArrowLeft','ArrowRight'].includes(e.key)&&e.target.closest('#walletDetail324')){
-  e.preventDefault();e.stopImmediatePropagation();syncWalletDetail324(Math.max(0,Math.min(walletBanks.length-1,walletDetailState.index+(e.key==='ArrowRight'?1:-1))),true,true);
+  e.preventDefault();e.stopImmediatePropagation();syncWalletDetail324(Math.max(0,Math.min(walletBanks.length-1,(walletDetailState.pendingIndex??walletDetailState.index)+(e.key==='ArrowRight'?1:-1))),true,true);
  }
 },true);
 
