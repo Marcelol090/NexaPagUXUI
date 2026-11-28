@@ -8,7 +8,7 @@ for(const width of [320,390,430,1440]){
   const phone=page.locator('.phone'),dock=page.locator('#dock');
   for(const theme of ['light','dark']){
    if(await phone.getAttribute('data-ui-theme')!==theme)await page.locator('#themeToggle').click();
-   const color=theme==='dark'?'rgb(27, 43, 33)':'rgb(248, 250, 246)';
+   const color=theme==='dark'?'rgba(22, 38, 28, 0.92)':'rgba(248, 250, 246, 0.91)';
    for(const tab of ['home','expenses','ads','cards','review']){
     await dock.locator('[data-tab="'+tab+'"]').click();
     await expect(dock.locator('[aria-current="page"]')).toHaveCount(1);
@@ -17,7 +17,7 @@ for(const width of [320,390,430,1440]){
     await page.locator('#scroller').evaluate(el=>el.scrollTop=400);
     expect(await phone.evaluate(el=>getComputedStyle(el,'::before').backgroundImage)).toBe(field);
     const geometry=await dock.evaluate(el=>({dock:el.getBoundingClientRect().height,glyph:el.querySelector('button svg').getBoundingClientRect().width,targets:[...el.querySelectorAll('button')].map(b=>b.getBoundingClientRect().height)}));
-    expect(geometry.dock).toBe(58);expect(geometry.glyph).toBeCloseTo(21,0);expect(Math.min(...geometry.targets)).toBeGreaterThanOrEqual(48);
+    expect(geometry.dock).toBe(62);expect(geometry.glyph).toBeCloseTo(23,0);expect(Math.min(...geometry.targets)).toBeGreaterThanOrEqual(48);
     const surface=tab==='home'?'.week':tab==='expenses'?'.spending-chart':tab==='ads'?'.offer-card':tab==='review'?'.review-item':null;
     if(surface)await expect.poll(()=>page.locator(surface).first().evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(color);
     if(width===390)await phone.screenshot({path:info.outputPath(theme+'-'+tab+'.png'),animations:'disabled'});
