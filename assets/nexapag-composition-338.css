@@ -410,3 +410,25 @@
  .phone[data-spacing-system="v322"] .insight-sheet{padding-inline:14px}
  .phone[data-spacing-system="v322"] .insight-sheet .insight-facts div{padding-inline:8px}
 }
+
+/* V3.44 — one focal value and one quantitative graphic, like the compact
+   energy widgets in the source case. No duplicated linear progress. */
+.phone[data-spacing-system="v322"] .insight-sheet .nx-goal-hero{
+ display:grid;grid-template-columns:minmax(0,1fr) clamp(92px,29cqw,112px);
+ align-items:center;gap:12px;padding:14px 12px 14px 16px;margin:14px 0 10px;
+ border-radius:20px;background:var(--nx343-sheet-fact);border:1px solid var(--nx343-sheet-line);
+}
+.phone[data-spacing-system="v322"] .nx-goal-balance{display:grid;gap:5px;min-width:0;align-content:center}
+.phone[data-spacing-system="v322"] .nx-goal-balance small{font:600 12px/1.3 "DM Sans",sans-serif;color:var(--nx343-sheet-muted)}
+.phone[data-spacing-system="v322"] .nx-goal-balance strong{
+ font:600 clamp(22px,7.1cqw,29px)/1.15 Manrope,sans-serif;letter-spacing:-.055em;color:var(--nx343-sheet-ink);
+ font-variant-numeric:tabular-nums;white-space:nowrap;
+}
+.phone[data-spacing-system="v322"] .nx-goal-balance>span{font:500 11px/1.3 "DM Sans",sans-serif;color:var(--nx343-sheet-muted)}
+.phone[data-spacing-system="v322"] .insight-sheet .nx-goal-hero .nx-goal-radial{width:100%;height:auto;aspect-ratio:1;margin:0}
+.phone[data-spacing-system="v322"] .insight-sheet .nx-goal-hero .nx-goal-radial strong{font-size:clamp(18px,5.5cqw,22px)}
+.phone[data-spacing-system="v322"] .insight-sheet .nx-goal-hero .nx-goal-radial small{font-size:10px}
+@container(max-width:350px){
+ .phone[data-spacing-system="v322"] .insight-sheet .nx-goal-hero{gap:8px;padding:12px 10px}
+ .phone[data-spacing-system="v322"] .nx-goal-balance strong{font-size:22px}
+}
