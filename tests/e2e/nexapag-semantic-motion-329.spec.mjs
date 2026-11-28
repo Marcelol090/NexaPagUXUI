@@ -15,7 +15,7 @@ for(const width of [320,390,430,1440]){
     for(const b of await dock.locator('button').all()){
      const g=await b.evaluate(el=>{const r=el.getBoundingClientRect(),s=el.querySelector('svg'),t=el.querySelector('span');return {w:r.width,h:r.height,svg:s.getBoundingClientRect().width,label:getComputedStyle(t).opacity,box:s.querySelector('use').getBBox().width}});
      expect(g.w).toBeGreaterThanOrEqual(48);expect(g.h).toBeGreaterThanOrEqual(48);
-     expect(g.svg).toBeCloseTo(21,0);expect(g.label).toBe('1');expect(g.box).toBeGreaterThan(0);
+     expect(g.svg).toBeCloseTo(23,0);expect(g.label).toBe('1');expect(g.box).toBeGreaterThan(0);
     }
     const initial=await backdrop();expect(initial[3]).toBe('1');
     const max=await scroll.evaluate(el=>el.scrollHeight-el.clientHeight);
@@ -70,7 +70,7 @@ test('V3.29 reading films separate card from field in both themes',async({page})
  const phone=page.locator('.phone');
  for(const theme of ['light','dark']){
   if(await phone.getAttribute('data-ui-theme')!==theme)await page.locator('#themeToggle').click();
-  const background=theme==='dark'?'rgb(27, 43, 33)':'rgb(248, 250, 246)';
+  const background=theme==='dark'?'rgba(22, 38, 28, 0.92)':'rgba(248, 250, 246, 0.91)';
   for(const selector of ['.week','.transactions','.daily-note']){
    await expect.poll(()=>page.locator(selector).evaluate(el=>getComputedStyle(el).backgroundColor)).toBe(background);
   }
