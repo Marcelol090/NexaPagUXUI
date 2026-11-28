@@ -29,9 +29,9 @@
  width:min(360px,calc(100% - 2 * var(--nr-gutter)));
  height:62px;box-sizing:border-box;padding:4px;gap:0;
  grid-template-columns:repeat(5,minmax(0,1fr));
- border-radius:22px;background:var(--nx337-dock);
+ border-radius:32px;background:var(--nx337-dock);
  border:1px solid rgba(229,245,224,.18);
- box-shadow:0 2px 4px rgba(10,25,15,.12),0 8px 20px rgba(10,25,15,.20),inset 0 1px rgba(255,255,255,.10);
+ box-shadow:0 2px 5px rgba(10,25,15,.12),0 7px 18px rgba(10,25,15,.12),inset 0 1px rgba(255,255,255,.10);
  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
 }
 .phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{
@@ -94,3 +94,22 @@
  /* Indicator must still move to its destination, even without animation. */
  .phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{transform:translate3d(calc(var(--active-tab) * 100%),0,0)}
 }
+
+/* V3.40: one moving circular selection surface in a five-slot capsule. */
+.phone[data-spacing-system="v322"]{--nx340-dock-well:rgba(255,255,255,.065);--nx340-dock-selected:#f7faf3;--nx340-dock-dot:#c5d77e}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{--nx340-dock-well:rgba(255,255,255,.075);--nx340-dock-selected:#d9eacc}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{background:transparent;border:0;box-shadow:none;border-radius:0}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator::before{
+ content:"";position:absolute;width:34px;height:34px;left:50%;top:2px;transform:translateX(-50%);border-radius:50%;background:var(--nx340-dock-selected);box-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator::after{
+ content:"";position:absolute;width:7px;height:7px;left:calc(50% + 11px);top:3px;border-radius:50%;background:var(--nx340-dock-dot);border:1px solid var(--nx337-dock);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button{position:relative;isolation:isolate;gap:4px;color:var(--nx337-dock-ink)}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button:not(.active)::before{
+ content:"";position:absolute;z-index:-1;left:50%;top:2px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--nx340-dock-well);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button.active{color:var(--nx337-dock-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock button.active .nx-nav-glyph{color:var(--nx337-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock button.active span{color:var(--nx340-dock-selected);font-weight:700}
+.phone[data-spacing-system="v322"] .bottom-dock button:focus-visible{outline-offset:-2px}
