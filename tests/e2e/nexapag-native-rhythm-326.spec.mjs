@@ -21,7 +21,7 @@ for(const width of [320,390,430,1440]){
    expect(g.statusHeight).toBe(46);expect(g.toolbarGap).toBe(8);
    expect(Math.abs(g.railLeft-g.railRight)).toBeLessThan(2);expect(g.avatarLeft).toBe(true);
    expect(g.avatarWidth).toBe(44);expect(g.badgeIcon).toBe(12);expect(g.badgeHeight).toBeLessThan(28);
-   expect(g.dockHeight).toBe(58);expect(Math.abs(g.dockLeft-g.dockRight)).toBeLessThan(2);
+   expect(g.dockHeight).toBe(62);expect(Math.abs(g.dockLeft-g.dockRight)).toBeLessThan(2);
    expect(g.navMin).toBeGreaterThanOrEqual(44);expect(g.weekFits).toBe(true);expect(g.overflow).toBeLessThanOrEqual(2);
    await phone.screenshot({path:info.outputPath(theme+'-home.png'),animations:'disabled'});
    await page.locator('[data-open="1"]').click();await expect(page.locator('#homePage')).toHaveClass(/hero-expanded/);
