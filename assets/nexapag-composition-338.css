@@ -325,3 +325,88 @@
 .phone[data-spacing-system="v322"] .nx-goal-radial small{font:500 11px/1.2 "DM Sans",sans-serif}
 @container(max-width:350px){.phone[data-spacing-system="v322"] .nx-week-bar{width:31px;height:31px}.phone[data-spacing-system="v322"] .nx-week-switch{grid-template-columns:repeat(2,44px)}}
 @media(prefers-reduced-motion:reduce){.phone[data-spacing-system="v322"] .nx-week-switch button,.phone[data-spacing-system="v322"] .nx-week-bar-fill{animation:none!important;transition:none!important;transform:none!important}}
+
+/* V3.43 — visual audit: one reading surface, clear values, stable controls.
+   Scoped to V2.8 visual lineage; no changes to financial models. */
+.phone[data-spacing-system="v322"]{
+ --nx343-sheet:#fbfcf8;--nx343-sheet-fact:#eef3eb;--nx343-sheet-ink:#20332a;
+ --nx343-sheet-muted:#506454;--nx343-sheet-line:#d6e1d2;--nx343-sheet-action:#31563d;
+ --nx343-sheet-action-ink:#f8fcf5;--nx343-sheet-shadow:0 -10px 36px rgba(19,37,24,.14);
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx343-sheet:#1b2d23;--nx343-sheet-fact:#263c2e;--nx343-sheet-ink:#eff6eb;
+ --nx343-sheet-muted:#c6d7c5;--nx343-sheet-line:#47624d;--nx343-sheet-action:#c5dca5;
+ --nx343-sheet-action-ink:#20351f;--nx343-sheet-shadow:0 -10px 36px rgba(0,0,0,.30);
+}
+.phone[data-spacing-system="v322"] .insight-sheet{
+ background:var(--nx343-sheet);color:var(--nx343-sheet-ink);box-shadow:var(--nx343-sheet-shadow);
+ padding:20px 20px max(24px,env(safe-area-inset-bottom));border-radius:26px 26px 0 0;
+}
+.phone[data-spacing-system="v322"] .insight-sheet h2{
+ color:var(--nx343-sheet-ink);font:600 25px/1.24 var(--nx342-heading);letter-spacing:-.045em;
+}
+.phone[data-spacing-system="v322"] .insight-sheet :is(p,.eyebrow,.insight-facts span,.nx-goal-radial small,.week-source){color:var(--nx343-sheet-muted)}
+.phone[data-spacing-system="v322"] .insight-sheet p{font-size:13px;line-height:1.5}
+.phone[data-spacing-system="v322"] .insight-sheet .eyebrow{font-size:10px;letter-spacing:.08em}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-facts{gap:8px;margin:12px 0}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-facts div{
+ background:var(--nx343-sheet-fact);border-color:var(--nx343-sheet-line);padding:10px 12px;border-radius:14px;
+}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-facts span{font-size:11px;line-height:1.35}
+.phone[data-spacing-system="v322"] .insight-sheet :is(.insight-facts strong,.nx-goal-radial strong){
+ color:var(--nx343-sheet-ink);font-weight:650;font-variant-numeric:tabular-nums;
+}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-facts strong{font-size:clamp(14px,4.9cqw,19px);letter-spacing:-.04em}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-close{
+ background:var(--nx343-sheet-fact);color:var(--nx343-sheet-ink);border:1px solid var(--nx343-sheet-line);
+}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-context{
+ background:var(--nx343-sheet-fact);color:var(--nx343-sheet-muted);font-size:12px;margin-top:12px;border:1px solid var(--nx343-sheet-line);
+}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-primary{
+ background:var(--nx343-sheet-action);color:var(--nx343-sheet-action-ink);font-size:13px;border-radius:16px;
+}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-meter{background:var(--nx343-sheet-fact);height:5px}
+.phone[data-spacing-system="v322"] .insight-sheet .insight-meter i{background:var(--nx342-selected)}
+.phone[data-spacing-system="v322"] .insight-sheet .nx-goal-radial{color:var(--nx343-sheet-ink);margin:12px auto 4px}
+.phone[data-spacing-system="v322"] .insight-sheet :is(.insight-close,.insight-primary):focus-visible{outline:2px solid var(--nx337-focus);outline-offset:2px}
+.phone[data-spacing-system="v322"] .week .week-title .week-counter{
+ align-self:flex-start;display:inline-flex;align-items:center;gap:4px;padding:3px 6px;margin-top:1px;
+ font:600 10px/1.2 "DM Sans",sans-serif;max-width:none;white-space:nowrap;
+}
+.phone[data-spacing-system="v322"] .week .week-title .week-counter svg{width:12px;height:12px;flex:none}
+/* hom.ai energy-list principle: one quiet material, separate rows, visible action. */
+.phone[data-spacing-system="v322"][data-page-theme] .nx-review-queue{
+ display:grid;gap:0;min-width:0;padding:2px 12px;background:var(--nx337-film);border:1px solid var(--nx340-line);
+ border-radius:22px;box-shadow:var(--nx340-soft-shadow);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-review-queue .review-item{
+ display:grid;grid-template-columns:36px minmax(0,1fr);align-items:start;gap:10px;
+ margin:0;padding:12px 0;background:transparent;border:0;border-radius:0;box-shadow:none;opacity:1;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-review-queue .review-item+.review-item{
+ border-top:1px solid var(--nx341-separator);
+}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-glyph{width:36px;height:36px;border-radius:50%;box-shadow:none}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-glyph svg{width:18px;height:18px;stroke-width:1.5}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-copy{
+ display:grid;grid-template-columns:minmax(0,1fr);gap:4px;min-width:0;
+}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-copy b{font-size:14px;font-weight:700;line-height:1.35}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-copy p{font-size:12px;line-height:1.45;margin:0;max-width:100%}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-copy button{
+ justify-self:end;min-height:44px;border-radius:14px;font-size:11px;font-weight:650;padding:8px 12px;
+}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-item.is-done .review-copy b{color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] .nx-review-queue .review-copy button:disabled{color:var(--nx341-subtitle);background:transparent;box-shadow:none;opacity:1}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"] .nx-review-queue{border-color:var(--nx341-separator)}
+/* Replace stacked individual shadows on transaction rows with a shared panel. */
+.phone[data-spacing-system="v322"][data-page-theme] .transactions .transaction{
+ background:transparent;box-shadow:none;border-radius:0;min-height:62px;gap:10px;
+}
+.phone[data-spacing-system="v322"] .transactions .transaction-name b{font-size:13px;font-weight:650}
+.phone[data-spacing-system="v322"] .transactions .transaction-amount{font-size:13px;font-weight:650}
+@container(max-width:350px){
+ .phone[data-spacing-system="v322"] .insight-sheet{padding-inline:14px}
+ .phone[data-spacing-system="v322"] .insight-sheet .insight-facts div{padding-inline:8px}
+}
