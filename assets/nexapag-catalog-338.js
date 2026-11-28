@@ -18,25 +18,53 @@ function illustration(kind){
  const svg='<svg xmlns="http://www.w3.org/2000/svg" width="480" height="480" viewBox="0 0 480 480"><defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#f3f2e9"/><stop offset="1" stop-color="#dbe6da"/></linearGradient><linearGradient id="product" x2="1" y2="1"><stop stop-color="'+palette[0]+'"/><stop offset="1" stop-color="'+palette[1]+'"/></linearGradient><filter id="shadow"><feGaussianBlur stdDeviation="13"/></filter></defs><rect width="480" height="480" fill="url(#bg)"/><ellipse cx="240" cy="407" rx="133" ry="17" fill="#687d6b" opacity=".24" filter="url(#shadow)"/>'+objects[kind]+'</svg>';
  return 'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
 }
-let budgetOnly=false;
+let budgetOnly=false,category='Todas',query='';
+const categories=['Todas','Casa','Tecnologia'];
+const fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
+const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const svg=id=>'<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><use href="#i-'+id+'"/></svg>';
+const matches=(p,b)=>(!budgetOnly||p.price<=b)&&(category==='Todas'||p.category===category)&&(!fold(query)||fold(p.name+' '+p.category).includes(fold(query)));
+const countText=n=>n+' '+(n===1?'exemplo':'exemplos')+'. Valores simulados; nenhuma compra ou redirecionamento.';
 export function catalogMarkup(budget){
  const cards=fixtures.map(p=>{
   const src=illustration(p.art);
-  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(budgetOnly&&p.price>budget?' hidden':'')+'><div class="nx-product-media">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>Imagem indisponível</span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small><small data-catalog-result hidden></small></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta</button></article>';
+  return '<article class="nx-product" data-catalog-id="'+p.id+'" data-price="'+p.price+'"'+(!matches(p,budget)?' hidden':'')+'><div class="nx-product-media">'+(src?'<img src="'+src+'" alt="Ilustração de '+p.name+'" width="480" height="480" loading="lazy" decoding="async" data-catalog-image>':'')+'<span data-image-fallback'+(src?' hidden':'')+'>'+svg('image')+'<span>Imagem indisponível</span></span></div><h3>'+p.name+'</h3><div class="nx-product-price"><strong>'+format(p.price)+'</strong><small>'+p.category+' · preço simulado</small><small data-catalog-result hidden></small></div><button type="button" data-catalog-compare="'+p.id+'">Comparar com meta '+svg('arrow-up-right')+'</button></article>';
  }).join('');
- return '<section class="nx-catalog" data-budget="'+budget+'" aria-labelledby="catalogHeading"><div class="nx-catalog-heading"><h2 id="catalogHeading">Catálogo de teste</h2><span>Prévia · sem ofertas reais</span></div><button type="button" class="nx-budget-switch" role="switch" aria-checked="'+budgetOnly+'" aria-controls="catalogGrid"><span><strong>Somente dentro da meta</strong><small>Disponível na semana: '+format(budget)+'</small></span><span class="nx-switch-track" aria-hidden="true"><i></i></span></button><div class="nx-product-grid" id="catalogGrid">'+cards+'</div><p class="nx-catalog-note" id="catalogEmpty" hidden>Não há itens dentro do limite.</p><p class="nx-catalog-note" role="status" id="catalogCount">'+fixtures.filter(p=>!budgetOnly||p.price<=budget).length+' exemplos. Valores simulados; nenhuma compra ou redirecionamento.</p><p class="nx-catalog-note" id="catalogComparison" role="status" hidden></p></section>';
+ const count=fixtures.filter(p=>matches(p,budget)).length;
+ return '<section class="nx-catalog" data-budget="'+budget+'" aria-labelledby="catalogHeading">'+
+ '<div class="nx-catalog-heading"><h2 id="catalogHeading">Descobrir</h2><span>Catálogo de teste</span></div>'+
+ '<div class="nx-catalog-search">'+svg('search')+'<input type="search" id="catalogSearch" aria-label="Buscar produtos de demonstração" placeholder="Buscar produtos" value="'+escape(query)+'" autocomplete="off"><button type="button" data-catalog-clear aria-label="Limpar busca"'+(!query?' hidden':'')+'>'+svg('close')+'</button></div>'+
+ '<div class="nx-category-rail" role="group" aria-label="Categorias do catálogo">'+categories.map(c=>'<button type="button" data-catalog-category="'+c+'" aria-pressed="'+(c===category)+'">'+c+'</button>').join('')+'</div>'+
+ '<button type="button" class="nx-budget-switch" role="switch" aria-checked="'+budgetOnly+'" aria-controls="catalogGrid"><span><strong>Somente dentro da meta</strong><small>Disponível na semana: '+format(budget)+'</small></span><span class="nx-switch-track" aria-hidden="true"><i></i></span></button>'+
+ '<div class="nx-catalog-results"><span id="catalogVisibleCount">'+count+' '+(count===1?'produto':'produtos')+'</span><button type="button" data-catalog-reset'+(!budgetOnly&&category==='Todas'&&!query?' hidden':'')+'>Limpar filtros</button></div>'+
+ '<div class="nx-product-grid" id="catalogGrid">'+cards+'</div><div class="nx-catalog-empty" id="catalogEmpty"'+(count?' hidden':'')+'>'+svg('search')+'<strong>Nenhum produto encontrado</strong><p>Experimente outra busca ou remova os filtros.</p><button type="button" data-catalog-reset-empty>Limpar filtros</button></div>'+
+ '<p class="nx-catalog-note" role="status" id="catalogCount">'+countText(count)+'</p><p class="nx-catalog-note" id="catalogComparison" role="status" hidden></p></section>';
+}
+function applyFilters(root){
+ const budget=Number(root.dataset.budget);let count=0;
+ root.querySelectorAll('.nx-product').forEach(card=>{const p=fixtures.find(x=>x.id===card.dataset.catalogId);card.hidden=!matches(p,budget);if(!card.hidden)count++});
+ root.querySelector('.nx-budget-switch').setAttribute('aria-checked',String(budgetOnly));
+ root.querySelectorAll('[data-catalog-category]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.catalogCategory===category)));
+ root.querySelector('[data-catalog-clear]').hidden=!query;
+ root.querySelector('[data-catalog-reset]').hidden=!budgetOnly&&category==='Todas'&&!query;
+ root.querySelector('#catalogEmpty').hidden=count!==0;
+ root.querySelector('#catalogVisibleCount').textContent=count+' '+(count===1?'produto':'produtos');
+ root.querySelector('#catalogCount').textContent=countText(count);
+ root.querySelector('#catalogComparison').hidden=true;
+ root.querySelectorAll('[data-catalog-result]').forEach(el=>{el.hidden=true;el.textContent=''});
+}
+export function handleCatalogInput(target){
+ if(!target.matches('#catalogSearch'))return false;
+ query=target.value;applyFilters(target.closest('.nx-catalog'));return true;
 }
 export function handleCatalogClick(target){
  const root=target.closest('.nx-catalog');if(!root)return false;
  const budget=Number(root.dataset.budget);
- const toggle=target.closest('.nx-budget-switch');
- if(toggle){
-  budgetOnly=!budgetOnly;toggle.setAttribute('aria-checked',String(budgetOnly));let count=0;
-  root.querySelectorAll('.nx-product').forEach(card=>{card.hidden=budgetOnly&&Number(card.dataset.price)>budget;if(!card.hidden)count++});
-  root.querySelector('#catalogEmpty').hidden=count!==0;
-  root.querySelector('#catalogCount').textContent=count+' exemplos. Valores simulados; nenhuma compra ou redirecionamento.';
-  root.querySelector('#catalogComparison').hidden=true;root.querySelectorAll('[data-catalog-result]').forEach(el=>{el.hidden=true;el.textContent=''});return true;
- }
+ if(target.closest('.nx-budget-switch')){budgetOnly=!budgetOnly;applyFilters(root);return true;}
+ const chip=target.closest('[data-catalog-category]');
+ if(chip){category=chip.dataset.catalogCategory;applyFilters(root);return true;}
+ if(target.closest('[data-catalog-clear]')){query='';const field=root.querySelector('#catalogSearch');field.value='';field.focus();applyFilters(root);return true;}
+ if(target.closest('[data-catalog-reset],[data-catalog-reset-empty]')){query='';category='Todas';budgetOnly=false;const field=root.querySelector('#catalogSearch');field.value='';field.focus();applyFilters(root);return true;}
  const button=target.closest('[data-catalog-compare]');
  if(button){
   const p=fixtures.find(x=>x.id===button.dataset.catalogCompare);if(!p)return false;
