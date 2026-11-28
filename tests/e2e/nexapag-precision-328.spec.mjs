@@ -15,7 +15,7 @@ for(const width of [320,390,430,1440]){
      const svg=el.querySelector('svg'),symbol=document.querySelector(svg.querySelector('use').getAttribute('href')),r=el.getBoundingClientRect();
      return {width:r.width,height:r.height,glyph:svg.getBoundingClientRect().width,stroke:symbol.getAttribute('stroke-width'),label:el.querySelector('span').textContent,transition:getComputedStyle(svg).transitionDuration};
     });
-    expect(g.width).toBeGreaterThanOrEqual(44);expect(g.height).toBeGreaterThanOrEqual(44);expect(g.glyph).toBe(21);expect(g.stroke).toBe('1.85');expect(g.label.length).toBeGreaterThan(1);
+    expect(g.width).toBeGreaterThanOrEqual(44);expect(g.height).toBeGreaterThanOrEqual(44);expect(g.glyph).toBe(23);expect(g.stroke).toBe('1.5');expect(g.label.length).toBeGreaterThan(1);
     const s=page.locator('#scroller'),before=await phone.evaluate(el=>getComputedStyle(el,'::before').backgroundImage);
     await s.evaluate(el=>el.scrollTop=400);
     await expect.poll(()=>phone.evaluate(el=>getComputedStyle(el,'::before').opacity)).toBe('1');
