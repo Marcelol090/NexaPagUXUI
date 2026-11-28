@@ -581,3 +581,65 @@
 .phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .copy>strong{font-weight:600}
 .phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .copy>small{font-weight:400}
 .phone[data-spacing-system="v322"] .expenses-page .category-v29 .category-open .amount{font-weight:650;font-variant-numeric:tabular-nums}
+
+/* V3.47 — connected insights. Same data, explicit denominators and native controls.
+   Functional reading panels use the existing spatial/material system. */
+.phone[data-spacing-system="v322"][data-page-theme] .nx-category-summary{
+ margin-top:var(--nx345-gutter);padding:var(--nx345-pad);border:1px solid var(--nx340-line);
+ border-radius:22px;background:var(--nx337-film);box-shadow:var(--nx340-soft-shadow);
+ display:grid;gap:12px;min-width:0;
+}
+.phone[data-spacing-system="v322"] .nx-category-summary-head{
+ display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;
+}
+.phone[data-spacing-system="v322"] .nx-category-summary-head h2{
+ margin:0;font:600 14px/1.35 var(--nx342-heading);letter-spacing:-.025em;color:var(--nx341-section-ink);
+}
+.phone[data-spacing-system="v322"] .nx-category-summary-head small{
+ display:block;margin-top:4px;font:400 11px/1.4 "DM Sans",sans-serif;color:var(--nx341-subtitle);
+}
+.phone[data-spacing-system="v322"] .nx-category-summary-head>strong{
+ font:650 clamp(14px,4.4cqw,18px)/1.25 Manrope,sans-serif;letter-spacing:-.035em;font-variant-numeric:tabular-nums;color:var(--nx341-section-ink);white-space:nowrap;
+}
+.phone[data-spacing-system="v322"] .nx-category-distribution{
+ display:flex;height:12px;border-radius:7px;overflow:hidden;isolation:isolate;
+}
+.phone[data-spacing-system="v322"] .nx-category-distribution span{
+ flex:var(--nx-share) 0 0;min-width:0;background:var(--nx-pigment);box-shadow:inset -1px 0 rgba(255,255,255,.4);
+}
+.phone[data-spacing-system="v322"] .nx-category-legend{
+ display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;
+}
+.phone[data-spacing-system="v322"] .nx-category-legend button{
+ display:grid;grid-template-columns:8px minmax(0,1fr) auto;align-items:center;gap:5px;
+ padding:4px 0;min-height:44px;border:0;background:transparent;text-align:left;color:var(--nx341-section-ink);
+ font:500 11px/1.35 "DM Sans",sans-serif;
+}
+.phone[data-spacing-system="v322"] .nx-category-legend button i{width:8px;height:8px;border-radius:50%;background:var(--nx-pigment)}
+.phone[data-spacing-system="v322"] .nx-category-legend button b{font-weight:650;font-variant-numeric:tabular-nums;white-space:nowrap}
+.phone[data-spacing-system="v322"] .nx-category-legend button:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:1px;border-radius:5px}
+.phone[data-spacing-system="v322"] .nx-sub-share{display:grid;grid-template-columns:minmax(0,1fr) 43px;align-items:center;gap:8px}
+.phone[data-spacing-system="v322"] .nx-sub-share .subcategory-track{margin:0;width:100%;min-width:0}
+.phone[data-spacing-system="v322"] .nx-sub-percent{text-align:right;font:600 11px/1.25 "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] .nx-catalog-results{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;gap:6px;margin-block:0 8px}
+.phone[data-spacing-system="v322"] .nx-catalog-results button{grid-column:2;font-size:10px}
+.phone[data-spacing-system="v322"] #catalogSort{
+ grid-column:3;min-height:44px;max-width:114px;padding:6px 6px;border:1px solid var(--nx340-line);border-radius:12px;
+ color:var(--nx341-section-ink);background:var(--nx337-film);font:600 11px/1.25 "DM Sans",sans-serif;
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"] #catalogSort{color-scheme:dark}
+.phone[data-spacing-system="v322"] #catalogSort:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:1px}
+.phone[data-spacing-system="v322"] .wallet-live-dots{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px;min-width:0}
+.phone[data-spacing-system="v322"] .wallet-live-dot{
+ width:auto;min-width:44px;min-height:44px;height:auto;padding:6px 3px;display:grid;align-content:center;justify-items:center;gap:4px;
+}
+.phone[data-spacing-system="v322"] .nx-wallet-dot-ending{
+ font:500 10px/1.2 "DM Sans",sans-serif;font-variant-numeric:tabular-nums;letter-spacing:.02em;color:var(--nx341-subtitle);
+}
+.phone[data-spacing-system="v322"] .wallet-live-dot[aria-pressed="true"] .nx-wallet-dot-ending{font-weight:650;color:var(--nx341-section-ink)}
+@container(max-width:350px){
+ .phone[data-spacing-system="v322"] .nx-category-legend{column-gap:8px}
+ .phone[data-spacing-system="v322"] .nx-category-legend button{gap:3px;font-size:10px}
+ .phone[data-spacing-system="v322"] .nx-category-summary-head{grid-template-columns:minmax(0,1fr)}
+ .phone[data-spacing-system="v322"] #catalogSort{max-width:100px;font-size:10px}
+}
