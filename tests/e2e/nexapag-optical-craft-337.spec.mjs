@@ -25,7 +25,7 @@ for(const width of [320,390,430,1440]){
     for(const item of audit.items){
      expect(item.width).toBeGreaterThanOrEqual(48);expect(item.height).toBeGreaterThanOrEqual(48);
      expect(item.center).toBeLessThanOrEqual(1);expect(item.labelFit).toBe(true);
-     expect(item.viewBox).toBe('0 0 24 24');expect(item.stroke).toBe('1.65');
+     expect(item.viewBox).toBe('0 0 24 24');expect(item.stroke).toBe('1.5');
      expect(item.geometry).toBe(true);expect(item.inside).toBe(true);
      if(item.active)expect(item.indicator).toBeLessThanOrEqual(2);
     }
