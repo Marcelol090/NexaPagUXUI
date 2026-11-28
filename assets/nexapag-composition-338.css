@@ -643,3 +643,66 @@
  .phone[data-spacing-system="v322"] .nx-category-summary-head{grid-template-columns:minmax(0,1fr)}
  .phone[data-spacing-system="v322"] #catalogSort{max-width:100px;font-size:10px}
 }
+
+/* V3.48 — Wallet Atelier. Authored illustrative material, not issuer artwork.
+   The face is identical in the stack, detail and shared-element flight. */
+.phone[data-spacing-system="v322"] .nx348-card-face{
+ --nx348-face-light:#70518b;--nx348-face-mid:#4b365f;--nx348-face-dark:#30253f;--nx348-face-muted:#f3edf8;
+ isolation:isolate;box-sizing:border-box;overflow:hidden;
+ background:linear-gradient(145deg,var(--nx348-face-light),var(--nx348-face-mid) 57%,var(--nx348-face-dark));
+ color:#fff;border:1px solid rgba(255,255,255,.26);
+ padding:clamp(10px,3.6cqw,14px);border-radius:14px;
+ display:flex;flex-direction:column;justify-content:space-between;gap:8px;
+ box-shadow:0 6px 14px rgba(9,21,15,.19),inset 0 1px rgba(255,255,255,.16);
+}
+.phone[data-spacing-system="v322"] :is(.wallet-live-card--gold,.wd-card--gold).nx348-card-face{
+ --nx348-face-light:#845a40;--nx348-face-mid:#62432f;--nx348-face-dark:#392c24;--nx348-face-muted:#f5e9dc;
+}
+.phone[data-spacing-system="v322"] :is(.wallet-live-card--coral,.wd-card--coral).nx348-card-face{
+ --nx348-face-light:#695052;--nx348-face-mid:#46383d;--nx348-face-dark:#27272a;--nx348-face-muted:#f4e5e3;
+}
+.phone[data-spacing-system="v322"] .nx348-card-face::before{
+ content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;clip-path:none;
+ background:radial-gradient(ellipse at 12% 0%,rgba(255,255,255,.055),transparent 65%);
+}
+.phone[data-spacing-system="v322"] .nx348-card-face::after{content:none}
+.phone[data-spacing-system="v322"] :is(.nx348-card-top,.nx348-card-bottom){
+ display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:start;
+ position:relative;z-index:1;pointer-events:none;text-align:left;
+}
+.phone[data-spacing-system="v322"] .nx348-card-top strong{
+ font:600 clamp(11px,3.5cqw,14px)/1.3 Manrope,sans-serif;letter-spacing:-.02em;color:#fff;overflow-wrap:normal;
+}
+.phone[data-spacing-system="v322"] .nx348-card-ending{
+ font:500 11px/1.3 "DM Sans",sans-serif;letter-spacing:.015em;font-variant-numeric:tabular-nums;white-space:nowrap;color:var(--nx348-face-muted);
+}
+.phone[data-spacing-system="v322"] .nx348-card-bottom{align-items:end}
+.phone[data-spacing-system="v322"] .nx348-card-bottom span{font:500 10px/1.3 "DM Sans",sans-serif;color:var(--nx348-face-muted)}
+.phone[data-spacing-system="v322"] .nx348-card-bottom b{font:600 14px/1.2 Manrope,sans-serif;letter-spacing:-.045em;color:#fff}
+.phone[data-spacing-system="v322"] .nx348-card-engraving{position:absolute;width:65%;height:auto;right:-4%;top:18%;color:rgba(255,255,255,.17);pointer-events:none}
+.phone[data-spacing-system="v322"] .wallet-live-card.nx348-card-face{width:min(87%,263.3px);height:auto;aspect-ratio:1.586}
+@container(max-width:360px){.phone[data-spacing-system="v322"] .wallet-live-card.nx348-card-face{width:min(87%,239.5px)}}
+.phone[data-spacing-system="v322"] .wd-card.nx348-card-face{aspect-ratio:1.586;border-radius:14px}
+.phone[data-spacing-system="v322"] .wd-flight .wd-card.nx348-card-face{width:100%;height:100%;aspect-ratio:auto;box-shadow:none}
+.phone[data-spacing-system="v322"] .wallet-detail324{--wd-surface:var(--nx343-sheet-fact);--wd-line:var(--nx343-sheet-line);--wd-ink:var(--nx343-sheet-ink);--wd-muted:var(--nx343-sheet-muted);padding-block:8px 24px}
+.phone[data-spacing-system="v322"] .wd-header{grid-template-columns:44px minmax(0,1fr) 44px;gap:8px;margin-bottom:12px}
+.phone[data-spacing-system="v322"] .wd-header h1{font:600 17px/1.3 var(--nx342-heading);letter-spacing:-.035em}
+.phone[data-spacing-system="v322"] .wd-header-end{font:500 11px/1.3 "DM Sans",sans-serif;font-variant-numeric:tabular-nums}
+.phone[data-spacing-system="v322"] .wd-nav{margin:0 0 12px;gap:8px}
+.phone[data-spacing-system="v322"] .wd-dots{display:grid;grid-template-columns:repeat(3,minmax(44px,1fr));gap:4px;flex:1;max-width:192px}
+.phone[data-spacing-system="v322"] .wd-dots button{width:auto;min-width:44px;height:44px;align-content:center;justify-items:center;gap:4px}
+.phone[data-spacing-system="v322"] .nx348-detail-ending{font:500 10px/1.2 "DM Sans",sans-serif;color:var(--wd-muted);font-variant-numeric:tabular-nums}
+.phone[data-spacing-system="v322"] .wd-dots [aria-pressed=true] .nx348-detail-ending{color:var(--wd-ink);font-weight:650}
+.phone[data-spacing-system="v322"] .wd-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:var(--nx345-pad);border-radius:22px;box-shadow:none}
+.phone[data-spacing-system="v322"] .wd-summary strong{font:650 15px/1.35 Manrope,sans-serif;letter-spacing:-.025em}
+.phone[data-spacing-system="v322"] .wd-section{margin-top:24px}
+.phone[data-spacing-system="v322"] .wd-section h2{font:600 16px/1.35 var(--nx342-heading);letter-spacing:-.025em;margin:0 0 8px}
+.phone[data-spacing-system="v322"] .nx348-data-note{font:400 12px/1.45 "DM Sans",sans-serif;color:var(--wd-muted);margin:0 0 8px}
+.phone[data-spacing-system="v322"] .wd-metrics{grid-template-columns:repeat(2,minmax(0,1fr));gap:0;padding:var(--nx345-pad);border:1px solid var(--wd-line);background:var(--wd-surface);border-radius:22px}
+.phone[data-spacing-system="v322"] .wd-metrics>div{padding:0 8px 0 0;border:0;background:transparent;border-radius:0;gap:4px}
+.phone[data-spacing-system="v322"] .wd-metrics>div+div{padding:0 0 0 12px;border-left:1px solid var(--wd-line)}
+.phone[data-spacing-system="v322"] .wd-metrics strong{font:600 22px/1.2 Manrope,sans-serif}
+.phone[data-spacing-system="v322"] .wd-empty{padding:var(--nx345-pad);border-radius:22px;gap:12px;box-shadow:none}
+.phone[data-spacing-system="v322"] .wd-empty strong,.phone[data-spacing-system="v322"] .wd-all{font-weight:600}
+.phone[data-spacing-system="v322"] .wd-all svg{width:16px;height:16px;stroke-width:1.5}
+.phone[data-spacing-system="v322"] :is(.wd-icon,.wd-dots button,.wd-all,.wallet-live-card):focus-visible{outline:2px solid var(--nx337-focus);outline-offset:2px}
