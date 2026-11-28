@@ -279,3 +279,49 @@
 @media(prefers-reduced-motion:reduce){
  .phone[data-spacing-system="v322"] .nx-depth-light::before{transform:none!important}
 }
+
+/* V3.42 — original-source analytical module, shared geometry.
+   Keep seven day buttons mounted, preserving focus, selection and data. */
+.phone[data-spacing-system="v322"]{--nx342-heading:'Sora',Manrope,'DM Sans',sans-serif;--nx342-track:#e3e9df;--nx342-ink:#294332;--nx342-tick:#c3d2b9;--nx342-selected:#6b8f51}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{--nx342-track:#304638;--nx342-ink:#e3f1df;--nx342-tick:#59745f;--nx342-selected:#b4d58f}
+.phone[data-spacing-system="v322"] :is(.page-header h1,.greeting h1,.section-title h2,.nx-catalog-heading h2){
+ font-family:var(--nx342-heading);letter-spacing:-.045em;font-weight:600;
+}
+.phone[data-spacing-system="v322"] .week .week-title strong{font-family:var(--nx342-heading);font-weight:600;letter-spacing:-.035em}
+.phone[data-spacing-system="v322"] .week .week-title{gap:2px;justify-content:center}
+.phone[data-spacing-system="v322"] .nx-week-recorded{font:500 10px/1.2 "DM Sans",sans-serif;color:var(--nx341-subtitle)}
+.phone[data-spacing-system="v322"] .nx-week-switch{
+ display:grid;grid-template-columns:repeat(2,44px);gap:2px;padding:2px;background:var(--nx342-track);border-radius:18px;flex:none;
+}
+.phone[data-spacing-system="v322"] .nx-week-switch button{
+ min-width:44px;min-height:44px;display:grid;justify-items:center;align-content:center;gap:2px;padding:4px 2px;
+ background:transparent;color:var(--nx341-subtitle);border:1px solid transparent;border-radius:14px;
+ font:650 10px/1.1 "DM Sans",sans-serif;transition:background-color 160ms ease,color 160ms ease,transform 120ms var(--nx338-press);
+}
+.phone[data-spacing-system="v322"] .nx-week-switch button svg{width:17px;height:17px;stroke-width:1.5}
+.phone[data-spacing-system="v322"] .nx-week-switch button[aria-pressed="true"]{background:var(--nx337-film);color:var(--nx342-ink);box-shadow:0 1px 3px rgba(20,45,26,.09)}
+.phone[data-spacing-system="v322"] .nx-week-switch button:active{transform:scale(.96)}
+.phone[data-spacing-system="v322"] .nx-week-switch button:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:-2px}
+.phone[data-spacing-system="v322"] .nx-week-bar{display:none;position:relative;width:36px;height:36px;align-items:flex-end;justify-content:center;isolation:isolate}
+.phone[data-spacing-system="v322"] .week[data-week-view="bars"] .week-liquid{display:none!important}
+.phone[data-spacing-system="v322"] .week[data-week-view="bars"] .nx-week-bar{display:flex}
+.phone[data-spacing-system="v322"] .nx-week-bar-fill{
+ display:flex;flex-direction:column-reverse;width:22px;height:calc(100% * var(--nx342-bar-ratio));border-radius:6px;overflow:hidden;transform-origin:center bottom;
+}
+.phone[data-spacing-system="v322"] .week[data-week-view="bars"] .nx-week-bar-fill{animation:nx342-bar-in 220ms var(--nx338-press) both}
+.phone[data-spacing-system="v322"] .nx-week-bar-fill i{display:block;flex:var(--nx342-segment) 0 0;background:var(--nx342-pigment);min-height:0}
+.phone[data-spacing-system="v322"] .nx-week-bar-unknown{display:block;width:22px;height:100%;border:1px dashed var(--nx341-separator);border-radius:6px}
+.phone[data-spacing-system="v322"] .day-cell.selected .nx-week-bar::after{content:"";position:absolute;left:5px;right:5px;bottom:-3px;height:2px;background:var(--nx342-selected);border-radius:2px}
+@keyframes nx342-bar-in{from{transform:scaleY(.08);opacity:.65}to{transform:scaleY(1);opacity:1}}
+.phone[data-spacing-system="v322"] .nx-goal-radial{
+ position:relative;display:grid;place-items:center;width:112px;height:112px;margin:8px auto;
+}
+.phone[data-spacing-system="v322"] .nx-goal-radial svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.phone[data-spacing-system="v322"] .nx-goal-radial .nx-goal-base{stroke:var(--nx342-track)}
+.phone[data-spacing-system="v322"] .nx-goal-radial .nx-goal-value{stroke:var(--nx342-selected);stroke-linecap:round}
+.phone[data-spacing-system="v322"] .nx-goal-radial .nx-goal-ticks{stroke:var(--nx342-tick)}
+.phone[data-spacing-system="v322"] .nx-goal-radial span{display:grid;justify-items:center;gap:2px;color:var(--nx342-ink);z-index:1}
+.phone[data-spacing-system="v322"] .nx-goal-radial strong{font:600 22px/1.1 Manrope,sans-serif;letter-spacing:-.05em;font-variant-numeric:tabular-nums}
+.phone[data-spacing-system="v322"] .nx-goal-radial small{font:500 11px/1.2 "DM Sans",sans-serif}
+@container(max-width:350px){.phone[data-spacing-system="v322"] .nx-week-bar{width:31px;height:31px}.phone[data-spacing-system="v322"] .nx-week-switch{grid-template-columns:repeat(2,44px)}}
+@media(prefers-reduced-motion:reduce){.phone[data-spacing-system="v322"] .nx-week-switch button,.phone[data-spacing-system="v322"] .nx-week-bar-fill{animation:none!important;transition:none!important;transform:none!important}}
