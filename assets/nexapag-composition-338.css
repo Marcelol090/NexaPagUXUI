@@ -759,3 +759,14 @@
  border-radius:0;box-shadow:none;background:transparent;border:0;
 }
 .phone[data-spacing-system="v322"] .wallet-detail324 .wd-metrics>div+div{border-left:1px solid var(--wd-line)}
+
+/* V3.55 composition follow-through: each price block has a stable
+   metadata baseline. Reserve two lines, never clip product text. */
+.phone[data-spacing-system="v322"] .nx-product-price{
+ display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:4px;
+}
+.phone[data-spacing-system="v322"] .nx-product-price>small:not([data-catalog-result]){
+ min-block-size:2.8em;line-height:1.4;overflow-wrap:anywhere;
+}
+.phone[data-spacing-system="v322"] .nx-product-price .nx352-budget-track{margin-top:0}
+.phone[data-spacing-system="v322"] .nx-product-price [data-catalog-result][hidden]{display:none}

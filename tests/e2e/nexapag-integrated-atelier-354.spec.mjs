@@ -13,12 +13,12 @@ for(const width of [320,390,430,1440]){
    await expect(summary.locator('.nx349-radial')).toBeVisible();await expect(summary.locator('.nx-category-distribution')).toBeHidden();
    const shares=await summary.locator('[data-nx-ring-share]').evaluateAll(els=>els.map(x=>+x.dataset.nxRingShare));
    expect(shares.reduce((a,b)=>a+b,0)).toBeCloseTo(100,6);
-   if(width===390)await phone.screenshot({path:info.outputPath(theme+'-radial.png'),animations:'disabled'});
+   if(width===390){await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await phone.screenshot({path:info.outputPath(theme+'-radial.png'),animations:'disabled'});await summary.screenshot({path:info.outputPath(theme+'-radial-module.png'),animations:'disabled'});}
    await summary.locator('[data-nx-category-view="compare"]').click();
    const bars=await summary.locator('.nx349-compare em').evaluateAll(els=>els.map(x=>x.getBoundingClientRect().width/x.parentElement.getBoundingClientRect().width));
    expect(bars[0]).toBeCloseTo(1,2);expect(bars[1]).toBeCloseTo(965/1240,2);
    await summary.locator('[data-nx-compare-jump="Compras"]').click();await expect(phone.locator('[data-category-toggle="Compras"]')).toHaveAttribute('aria-expanded','true');
-   if(width===390)await phone.screenshot({path:info.outputPath(theme+'-compare.png'),animations:'disabled'});
+   if(width===390){await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await phone.screenshot({path:info.outputPath(theme+'-compare.png'),animations:'disabled'});await summary.screenshot({path:info.outputPath(theme+'-compare-module.png'),animations:'disabled'});}
    const bot=phone.locator('.category-morph-final').first();await bot.scrollIntoViewIfNeeded();await expect.poll(()=>bot.evaluate(x=>x.complete&&x.naturalWidth===144)).toBe(true);expect(await bot.getAttribute('src')).toContain('data:image/svg+xml');
    if(width===390)await phone.screenshot({path:info.outputPath(theme+'-characters.png'),animations:'disabled'});
    await dock.locator('[data-tab="ads"]').click();const catalog=phone.locator('.nx-catalog');
@@ -26,6 +26,7 @@ for(const width of [320,390,430,1440]){
    await expect(catalog.locator('[data-media-kind="missing"]')).toHaveCount(1);
    const meter=await catalog.locator('[data-catalog-id="lamp"] .nx352-budget-track i').evaluate(x=>x.getBoundingClientRect().width/x.parentElement.getBoundingClientRect().width);
    expect(meter).toBeCloseTo(89.9/930,2);
+   const alignment=await catalog.evaluate(root=>{const a=root.querySelector('[data-catalog-id="lamp"] .nx352-budget-track').getBoundingClientRect(),b=root.querySelector('[data-catalog-id="headphones"] .nx352-budget-track').getBoundingClientRect();return Math.abs(a.top-b.top)});expect(alignment).toBeLessThanOrEqual(1);
    if(width===390)await phone.screenshot({path:info.outputPath(theme+'-commerce.png'),animations:'disabled'});
    await page.locator('#scroller').evaluate(x=>x.scrollTop=350);
    await expect.poll(()=>phone.evaluate(x=>+x.style.getPropertyValue('--nx353-parallax'))).toBeGreaterThan(0);

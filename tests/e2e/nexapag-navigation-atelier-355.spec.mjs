@@ -29,3 +29,15 @@ for(const width of [320,390,430,1440]){
   });
  }
 }
+
+test('V3.55 forced colors and rapid focus navigation remain usable',async({page})=>{
+ await page.setViewportSize({width:390,height:844});await page.goto('/v2.html');
+ const dock=page.locator('#dock');
+ for(const tab of ['expenses','ads','cards','review'])await dock.locator('[data-tab="'+tab+'"]').click();
+ await page.emulateMedia({reducedMotion:'reduce',forcedColors:'active'});
+ await expect(dock.locator('[data-tab="review"]')).toHaveAttribute('aria-current','page');
+ await expect(dock.locator('[data-tab="review"] span')).toHaveCSS('text-decoration-line','underline');
+ await dock.locator('[data-tab="review"]').focus();await page.keyboard.press('ArrowRight');await expect(dock.locator('[data-tab="home"]')).toBeFocused();
+ await page.keyboard.press('Enter');await expect(dock.locator('[data-tab="home"]')).toHaveAttribute('aria-current','page');
+ await expect.poll(()=>dock.evaluate(el=>{const a=el.querySelector('.dock-indicator').getBoundingClientRect(),b=el.querySelector('button.active').getBoundingClientRect();return Math.abs(a.x+a.width/2-b.x-b.width/2)})).toBeLessThanOrEqual(2);
+});
