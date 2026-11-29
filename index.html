@@ -1709,7 +1709,7 @@ body,button,input,select,textarea,.type-reference{font-family:var(--ui-font)!imp
 #device .week-pearls button{position:relative;min-width:0;min-height:48px;padding:7px 0 5px;gap:6px;border:1px solid transparent;border-radius:10px;transition:background-color 180ms ease,border-color 180ms ease,color 180ms ease}
 #device .week-pearls button.selected{background:rgba(186,228,194,.10);border-color:rgba(186,228,194,.25)}
 #device .week-pearls button.selected .week-pearl{outline:0;box-shadow:0 0 0 2px #b9e6c6,0 0 0 4px #b9e6c61a,inset 0 1px 3px #ffffff65}
-#device .week-pearl{width:clamp(19px,6.6cqi,30px);height:auto;aspect-ratio:1;isolation:isolate;overflow:hidden;border:1px solid #e9f8eb40;background:radial-gradient(circle at 32% 20%,#f1fff01c,transparent 55%),#132e2a;box-shadow:inset 0 1px 2px #ffffff28,inset -3px -4px 8px #0215129c,0 3px 8px -4px #000a}
+#device .week-pearl{width:24px;width:clamp(19px,6.6cqi,30px);height:auto;aspect-ratio:1;isolation:isolate;overflow:hidden;border:1px solid #e9f8eb40;background:radial-gradient(circle at 32% 20%,#f1fff01c,transparent 55%),#132e2a;box-shadow:inset 0 1px 2px #ffffff28,inset -3px -4px 8px #0215129c,0 3px 8px -4px #000a}
 #device .week-pearl:not(.pearl-idle){background:radial-gradient(circle at 28% 20%,var(--pearl-light),var(--pearl-dark) 85%)}
 #device .pearl-lime{--pearl-light:#d9f6a7;--pearl-mid:#87c943;--pearl-dark:#2b6e3a}
 #device .pearl-iris{--pearl-light:#e0d7ff;--pearl-mid:#8b83d2;--pearl-dark:#3a4c87}
@@ -1753,7 +1753,7 @@ body,button,input,select,textarea,.type-reference{font-family:var(--ui-font)!imp
 @media(pointer:coarse){#device :is(.period,.filters,.catalog-chips) button,.inspector .presets button{min-height:44px} .inspector .togg{position:relative}.inspector .togg::before{content:"";position:absolute;inset:-8px 0;}}
 @media(max-width:360px){#device .goal-center{gap:8px}#device .week-pearls{gap:1px}#device .week-pearls button{padding-inline:0}#device .period button{padding-inline:8px}#device .goal-copy strong{font-size:20px}}
 @media(prefers-reduced-motion:reduce){#device .week-pearl-fluid{animation:none!important}#device :is(.period,.filters,.catalog-chips,.week-pearls) button,.inspector :is(.presets,.inspector-nav) button,.inspector .togg,.inspector .togg::after{transition:none!important}}
-body:has(#device.no-motion) .inspector :is(.togg,.togg::after,.presets button,.inspector-nav button){transition:none!important}
+body:has(#device.no-motion) .inspector :is(.togg,.presets button,.inspector-nav button),body:has(#device.no-motion) .inspector .togg::after{transition:none!important}
 #device.no-motion .week-pearl-fluid{animation:none!important}
 </style>
 </head>
@@ -2359,7 +2359,7 @@ function f926Tick(now){
  const signature=[mood,palette,settings,still,model.weekly,model.budget].join('|');
  const canvasVisible=f926InViewport(canvas),sampleVisible=f926InViewport(sample);
  const engaged=!still && (canvasVisible||sampleVisible);
- const changed=signature!==f926.signature || (canvasVisible&&f926.renderedCanvas!==canvas) || (sampleVisible&&f926.renderedSample!==sample);
+ const changed=(canvasVisible&&(f926.renderedCanvas!==canvas||f926.canvasSignature!==signature)) || (sampleVisible&&(f926.renderedSample!==sample||f926.sampleSignature!==signature));
  if(!engaged&&!changed)return;
  const dt=f926.draws?Math.min((now-f926.draws)/1000,.075):1/30;
  f926.draws=now;
@@ -2369,8 +2369,8 @@ function f926Tick(now){
   f926.velocity+=(-f926.impulse*.16-f926.velocity*.19);
   f926.impulse=f926Smooth(f926.impulse,f926.impulse+f926.velocity,.8)*.985;
  } else { f926.velocity=0; f926.impulse=0; }
- if(canvasVisible){f926Draw(canvas,mood,still?.5:f926.time);f926.lastCanvas=canvas;f926.renderedCanvas=canvas;}
- if(sampleVisible){f926Draw(sample,mood,still?.5:f926.time+.22);f926.renderedSample=sample;}
+ if(canvasVisible){f926Draw(canvas,mood,still?.5:f926.time);f926.lastCanvas=canvas;f926.renderedCanvas=canvas;f926.canvasSignature=signature;}
+ if(sampleVisible){f926Draw(sample,mood,still?.5:f926.time+.22);f926.renderedSample=sample;f926.sampleSignature=signature;}
  f926.signature=signature;
 }
 function f926Push(amt){
