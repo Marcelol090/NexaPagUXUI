@@ -113,3 +113,68 @@
 .phone[data-spacing-system="v322"] .bottom-dock button.active .nx-nav-glyph{color:var(--nx337-active-ink)}
 .phone[data-spacing-system="v322"] .bottom-dock button.active span{color:var(--nx340-dock-selected);font-weight:700}
 .phone[data-spacing-system="v322"] .bottom-dock button:focus-visible{outline-offset:-2px}
+
+/* V3.55 — Navigation Atelier. Keep the 62px shell and the 34px active
+   circle from hom.ai-inspired lineage; remove badge ambiguity and inactive wells.
+   One 34px icon row and one 14px label row; no selected-state layout change. */
+.phone[data-spacing-system="v322"]{
+ --nx355-nav-material:#25372b;--nx355-nav-label:#d5e3d4;
+ --nx355-nav-active:#eef5e7;--nx355-nav-active-ink:#203b29;
+ --nx355-nav-halo:0 2px 5px rgba(9,23,15,.14),0 5px 12px rgba(9,23,15,.10);
+ --nx355-nav-line:rgba(233,245,230,.19);
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx355-nav-material:#203329;--nx355-nav-label:#c9dbcd;
+ --nx355-nav-active:#d9eacc;--nx355-nav-active-ink:#183522;
+ --nx355-nav-halo:0 2px 5px rgba(0,0,0,.17),0 5px 12px rgba(0,0,0,.18);
+ --nx355-nav-line:rgba(221,242,218,.17);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"]{
+ width:min(360px,calc(100% - 2 * var(--nr-gutter)));height:62px;padding:4px;
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+ border-radius:31px;background:var(--nx355-nav-material);border:1px solid var(--nx355-nav-line);
+ box-shadow:var(--nx355-nav-halo),inset 0 1px rgba(255,255,255,.09);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator{
+ transition:transform 260ms cubic-bezier(.2,.78,.22,1);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::before{
+ top:1px;width:34px;height:34px;border-radius:50%;background:var(--nx355-nav-active);
+ box-shadow:0 1px 3px rgba(7,21,12,.12);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::after{content:none}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button,
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button.active{
+ display:grid;grid-template-rows:34px 14px;grid-template-columns:minmax(0,1fr);gap:2px;
+ align-content:center;align-items:center;justify-items:center;justify-content:stretch;
+ height:52px;min-height:48px;min-width:48px;padding:0;border-radius:17px;color:var(--nx355-nav-label);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active)::before{content:none}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button .nx-nav-glyph{
+ grid-row:1;grid-column:1;width:23px;height:23px;align-self:center;justify-self:center;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button span,
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{
+ grid-row:2;grid-column:1;align-self:center;justify-self:center;
+ font:500 clamp(10px,2.95cqw,11.5px)/1.15 "DM Sans",sans-serif;letter-spacing:-.01em;white-space:nowrap;
+ color:var(--nx355-nav-label);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{
+ color:var(--nx355-nav-active);font-weight:650;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active .nx-nav-glyph{color:var(--nx355-nav-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button:focus-visible{outline:2px solid var(--nx355-nav-active);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active):hover{color:#fff}
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active):hover span{color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator{transition:none!important;transform:translate3d(calc(var(--active-tab)*100%),0,0)}
+}
+@media(forced-colors:active){
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"]{border:1px solid ButtonText;background:Canvas;box-shadow:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::before{background:Highlight;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active .nx-nav-glyph{color:HighlightText;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button span{color:ButtonText}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{text-decoration:underline;color:ButtonText}
+}
