@@ -19,7 +19,7 @@ for(const width of [320,390,430,1440]){
    expect(bars[0]).toBeCloseTo(1,2);expect(bars[1]).toBeCloseTo(965/1240,2);
    await summary.locator('[data-nx-compare-jump="Compras"]').click();await expect(phone.locator('[data-category-toggle="Compras"]')).toHaveAttribute('aria-expanded','true');
    if(width===390){await summary.evaluate(el=>el.scrollIntoView({block:'center',behavior:'instant'}));await phone.screenshot({path:info.outputPath(theme+'-compare.png'),animations:'disabled'});await summary.screenshot({path:info.outputPath(theme+'-compare-module.png'),animations:'disabled'});}
-   const bot=phone.locator('.category-morph-final').first();await bot.scrollIntoViewIfNeeded();await expect.poll(()=>bot.evaluate(x=>x.complete&&x.naturalWidth===144)).toBe(true);expect(await bot.getAttribute('src')).toContain('data:image/svg+xml');
+   const bot=phone.locator('.category-morph-final').first();await bot.scrollIntoViewIfNeeded();await expect.poll(()=>bot.evaluate(x=>x.complete&&x.naturalWidth===144)).toBe(true);expect(await bot.getAttribute('src')).toBe('./assets/microbot-alimentacao-last.png');
    if(width===390)await phone.screenshot({path:info.outputPath(theme+'-characters.png'),animations:'disabled'});
    await dock.locator('[data-tab="ads"]').click();const catalog=phone.locator('.nx-catalog');
    await expect(catalog.locator('.nx352-media-label')).toHaveCount(3);

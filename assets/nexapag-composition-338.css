@@ -727,9 +727,6 @@
 .phone[data-spacing-system="v322"] .nx349-compare i{grid-column:1/-1;height:7px;border-radius:5px;background:var(--nx343-sheet-fact);overflow:hidden}
 .phone[data-spacing-system="v322"] .nx349-compare em{display:block;height:100%;border-radius:inherit}
 .phone[data-spacing-system="v322"] :is(.nx349-modes,.nx349-compare) button:focus-visible{outline:2px solid var(--nx337-focus);outline-offset:2px}
-/* V3.51 — clean static vector portraits with matched optical bounds; legacy film remains a replay */
-.phone[data-spacing-system="v322"] .category-morph .category-morph-final{filter:drop-shadow(0 2px 3px rgba(32,37,29,.12))}
-.phone[data-spacing-system="v322"] .category-morph.has-fallback .category-morph-glyph svg{stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;fill:none}
 /* V3.52 — clearly labelled demonstration imagery; shared budget reference */
 .phone[data-spacing-system="v322"] .nx352-media-label{position:absolute;left:6px;bottom:6px;padding:3px 5px;border-radius:5px;background:rgba(255,255,255,.91);color:#425246;font:500 9px/1.2 "DM Sans",sans-serif;pointer-events:none}
 .phone[data-spacing-system="v322"] .nx-product-media[data-media-kind="missing"] .nx352-media-label{display:none}
@@ -770,3 +767,88 @@
 }
 .phone[data-spacing-system="v322"] .nx-product-price .nx352-budget-track{margin-top:0}
 .phone[data-spacing-system="v322"] .nx-product-price [data-catalog-result][hidden]{display:none}
+
+/* V3.56 — Control Atelier: one family for selection controls, never apply to
+   animated category portraits, financial orbs, chart hit points or card bodies. */
+.phone[data-spacing-system="v322"]{
+ --nx356-control-track:#e7eee3;--nx356-control-line:#cddac9;--nx356-control-ink:#465b49;
+ --nx356-control-active:#fbfdf9;--nx356-control-active-ink:#274c34;
+ --nx356-control-elev:0 1px 2px rgba(22,48,30,.10),0 2px 5px rgba(22,48,30,.06);
+ --nx356-control-press:cubic-bezier(.2,.78,.22,1);
+ --nx356-control-accent:#31563d;--nx356-control-accent-ink:#f8fcf5;
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx356-control-track:#20352a;--nx356-control-line:#47624d;--nx356-control-ink:#c6d7c5;
+ --nx356-control-active:#405b44;--nx356-control-active-ink:#f1f8eb;
+ --nx356-control-elev:0 1px 3px rgba(0,0,0,.16);
+ --nx356-control-accent:#c5dca5;--nx356-control-accent-ink:#20351f;
+}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch){
+ display:grid;position:relative;isolation:isolate;gap:3px;padding:3px;border-radius:15px;
+ border:1px solid var(--nx356-control-line);background:var(--nx356-control-track);box-shadow:none;
+}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes){
+ grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-flow:column;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-week-switch{grid-template-columns:repeat(2,44px)}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)>button{
+ position:relative;z-index:1;min-height:44px;min-width:0;box-sizing:border-box;
+ border:1px solid transparent;border-radius:11px;background:transparent;color:var(--nx356-control-ink);
+ box-shadow:none;font:500 12px/1.25 "DM Sans",sans-serif;padding:4px 3px;white-space:nowrap;
+ transition:color 160ms ease,background-color 180ms ease,box-shadow 180ms ease,transform 120ms var(--nx356-control-press);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-week-switch>button{font-size:10px;min-width:44px;gap:2px}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)>button[aria-pressed="true"]{
+ color:var(--nx356-control-active-ink);background:var(--nx356-control-active);border-color:var(--nx356-control-line);
+ font-weight:650;box-shadow:var(--nx356-control-elev);
+}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)>button:active{transform:scale(.96)}
+/* Fixed-count segment groups get one moving surface where :has is supported.
+   The plain selected-button styling above remains the compatibility fallback. */
+@supports selector(:has(*)){
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch){
+  --nx356-segments:3;--nx356-index:0;
+ }
+ .phone[data-spacing-system="v322"][data-page-theme] .nx-week-switch{--nx356-segments:2}
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch):has(>button:nth-of-type(2)[aria-pressed="true"]){--nx356-index:1}
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch):has(>button:nth-of-type(3)[aria-pressed="true"]){--nx356-index:2}
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;top:3px;bottom:3px;left:3px;
+  width:calc((100% - 6px - (var(--nx356-segments) - 1)*3px)/var(--nx356-segments));box-sizing:border-box;
+  background:var(--nx356-control-active);border:1px solid var(--nx356-control-line);border-radius:11px;
+  box-shadow:var(--nx356-control-elev);transform:translateX(calc(var(--nx356-index)*(100% + 3px)));
+  transition:transform 240ms var(--nx356-control-press);
+ }
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)>button[aria-pressed="true"]{
+  background:transparent;border-color:transparent;box-shadow:none;
+ }
+}
+.phone[data-spacing-system="v322"] .nx-category-rail{gap:8px;padding:3px 2px 5px}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-category-rail button{
+ min-height:44px;border-radius:22px;padding:8px 14px;border:1px solid var(--nx356-control-line);
+ background:var(--nx356-control-active);color:var(--nx356-control-ink);font-weight:500;
+ box-shadow:none;transition:color 160ms ease,background-color 180ms ease,transform 120ms var(--nx356-control-press);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-category-rail button[aria-pressed="true"]{
+ background:var(--nx356-control-accent);color:var(--nx356-control-accent-ink);border-color:transparent;font-weight:650;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-budget-switch strong{font-weight:600}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-budget-switch .nx-switch-track{border-color:var(--nx356-control-line)}
+.phone[data-spacing-system="v322"][data-page-theme] .nx-budget-switch[aria-checked="true"] .nx-switch-track{background:#357448;border-color:#357448}
+.phone[data-spacing-system="v322"] :is(.wallet-live-dot,.wd-dots button){border-radius:11px;transition:background-color 180ms ease}
+.phone[data-spacing-system="v322"] :is(.wallet-live-dot,.wd-dots button)[aria-pressed="true"]{background:var(--nx356-control-track)}
+.phone[data-spacing-system="v322"] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch,.nx-category-rail)>button:focus-visible,
+.phone[data-spacing-system="v322"] :is(.wallet-live-dot,.wd-dots button):focus-visible{outline:2px solid var(--nx337-focus);outline-offset:-2px}
+@container(max-width:350px){
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes)>button{font-size:11px;letter-spacing:-.015em}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)::before,
+ .phone[data-spacing-system="v322"] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch,.nx-category-rail)>button,
+ .phone[data-spacing-system="v322"] :is(.wallet-live-dot,.wd-dots button){transition:none!important}
+ .phone[data-spacing-system="v322"] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch,.nx-category-rail)>button:active{transform:none!important}
+}
+@media(forced-colors:active){
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch)::before{content:none}
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.chips.expense-periods,.nx349-modes,.nx-week-switch,.nx-category-rail)>button[aria-pressed="true"]{background:Highlight;color:HighlightText;border-color:Highlight;forced-color-adjust:none}
+}

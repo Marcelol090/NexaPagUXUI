@@ -129,52 +129,65 @@
  --nx355-nav-halo:0 2px 5px rgba(0,0,0,.17),0 5px 12px rgba(0,0,0,.18);
  --nx355-nav-line:rgba(221,242,218,.17);
 }
-.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"]{
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"]{
  width:min(360px,calc(100% - 2 * var(--nr-gutter)));height:62px;padding:4px;
  grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
  border-radius:31px;background:var(--nx355-nav-material);border:1px solid var(--nx355-nav-line);
  box-shadow:var(--nx355-nav-halo),inset 0 1px rgba(255,255,255,.09);
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator{
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator{
  transition:transform 260ms cubic-bezier(.2,.78,.22,1);
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::before{
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::before{
  top:1px;width:34px;height:34px;border-radius:50%;background:var(--nx355-nav-active);
  box-shadow:0 1px 3px rgba(7,21,12,.12);
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::after{content:none}
-.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button,
-.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button.active{
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::after{content:none}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button,
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button.active{
  display:grid;grid-template-rows:34px 14px;grid-template-columns:minmax(0,1fr);gap:2px;
  align-content:center;align-items:center;justify-items:center;justify-content:stretch;
  height:52px;min-height:48px;min-width:48px;padding:0;border-radius:17px;color:var(--nx355-nav-label);
 }
-.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active)::before{content:none}
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button .nx-nav-glyph{
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active)::before{content:none}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button .nx-nav-glyph{
  grid-row:1;grid-column:1;width:23px;height:23px;align-self:center;justify-self:center;
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button span,
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span,
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
  grid-row:2;grid-column:1;align-self:center;justify-self:center;
  font:500 clamp(10px,2.95cqw,11.5px)/1.15 "DM Sans",sans-serif;letter-spacing:-.01em;white-space:nowrap;
  color:var(--nx355-nav-label);
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
  color:var(--nx355-nav-active);font-weight:650;
 }
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active .nx-nav-glyph{color:var(--nx355-nav-active-ink)}
-.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button:focus-visible{outline:2px solid var(--nx355-nav-active);outline-offset:-2px}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active .nx-nav-glyph{color:var(--nx355-nav-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:focus-visible{outline:2px solid var(--nx355-nav-active);outline-offset:-2px}
 @media(hover:hover) and (pointer:fine){
- .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active):hover{color:#fff}
- .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"] button:not(.active):hover span{color:#fff}
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active):hover{color:#fff}
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active):hover span{color:#fff}
 }
 @media(prefers-reduced-motion:reduce){
- .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator{transition:none!important;transform:translate3d(calc(var(--active-tab)*100%),0,0)}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator{transition:none!important;transform:translate3d(calc(var(--active-tab)*100%),0,0)}
 }
 @media(forced-colors:active){
- .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v355"]{border:1px solid ButtonText;background:Canvas;box-shadow:none}
- .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] .dock-indicator::before{background:Highlight;forced-color-adjust:none}
- .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active .nx-nav-glyph{color:HighlightText;forced-color-adjust:none}
- .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button span{color:ButtonText}
- .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v355"] button.active span{text-decoration:underline;color:ButtonText}
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"]{border:1px solid ButtonText;background:Canvas;box-shadow:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::before{background:Highlight;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active .nx-nav-glyph{color:HighlightText;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span{color:ButtonText}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{text-decoration:underline;color:ButtonText}
+}
+
+/* V3.56: larger readable labels and consistent optical silhouette; preserve
+   circular selection, equal slots and the existing 62px layout reserve. */
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span,
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
+ font-size:clamp(10px,3.05cqw,12px);letter-spacing:-.025em;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{font-weight:650}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button .nx-nav-glyph{transition:color 180ms ease,transform 140ms var(--nx337-ease)}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:active .nx-nav-glyph{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:active .nx-nav-glyph{transform:none}
 }
