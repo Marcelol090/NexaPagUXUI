@@ -1,0 +1,193 @@
+/* V3.37 — optical craft. Final role-specific contract for V2, not a new layout.
+   Keep financial pigments, orb geometry and fixed background untouched. */
+.phone[data-spacing-system="v322"]{
+ --nx337-film:rgba(248,250,246,.91);
+ --nx337-rim:rgba(40,68,45,.16);
+ --nx337-elev:0 1px 2px rgba(23,43,29,.045),0 5px 16px rgba(23,43,29,.075);
+ --nx337-dock:rgba(30,48,37,.94);--nx337-dock-ink:#d2e1d2;
+ --nx337-active:#dfefd8;--nx337-active-ink:#203d29;
+ --nx337-focus:#326c49;
+ --nx337-ease:cubic-bezier(.2,.78,.22,1);
+ --nx337-section:24px;--nx337-gap:12px;--nx337-pad:16px;
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx337-film:rgba(22,38,28,.92);
+ --nx337-rim:rgba(189,222,185,.20);
+ --nx337-elev:0 1px 2px rgba(0,0,0,.15),0 6px 18px rgba(0,0,0,.23);
+ --nx337-dock:rgba(29,47,36,.96);--nx337-dock-ink:#d0e1d0;
+ --nx337-active:#c4e6b6;--nx337-active-ink:#183522;
+ --nx337-focus:#a6e4ae;
+}
+.phone[data-spacing-system="v322"][data-page-theme] :is(.week,.transactions,.daily-note,.spending-chart,.calendar-surface,.review-item,.offer-card,.overview:not(.expense-expression)){
+ background:var(--nx337-film);
+ border-color:var(--nx337-rim);
+ box-shadow:var(--nx337-elev),inset 0 1px 0 rgba(255,255,255,.12);
+ backdrop-filter:blur(14px);
+ -webkit-backdrop-filter:blur(14px);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock{
+ width:min(360px,calc(100% - 2 * var(--nr-gutter)));
+ height:62px;box-sizing:border-box;padding:4px;gap:0;
+ grid-template-columns:repeat(5,minmax(0,1fr));
+ border-radius:32px;background:var(--nx337-dock);
+ border:1px solid rgba(229,245,224,.18);
+ box-shadow:0 2px 5px rgba(10,25,15,.12),0 7px 18px rgba(10,25,15,.12),inset 0 1px rgba(255,255,255,.10);
+ backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{
+ inset:4px auto 4px 4px;width:calc((100% - 8px)/5);
+ border-radius:17px;background:var(--nx337-active);
+ border:1px solid rgba(255,255,255,.46);
+ box-shadow:0 1px 3px rgba(13,33,19,.12);
+ transition:transform 260ms var(--nx337-ease);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button,
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button.active{
+ height:52px;min-height:48px;min-width:48px;
+ display:flex;flex-direction:column;justify-content:center;align-items:center;
+ gap:4px;padding:3px 0;border-radius:17px;
+ color:var(--nx337-dock-ink);transition:color 140ms ease;
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button.active{color:var(--nx337-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock button .nx-nav-glyph,
+.phone[data-spacing-system="v322"] .bottom-dock button.active .nx-nav-glyph{
+ display:block;width:23px;height:23px;flex:0 0 23px;
+ transform-origin:50% 50%;transition:transform 140ms var(--nx337-ease);
+}
+.phone[data-spacing-system="v322"] .bottom-dock button:active .nx-nav-glyph{transform:scale(.92)}
+.phone[data-spacing-system="v322"] .bottom-dock button span,
+.phone[data-spacing-system="v322"] .bottom-dock button.active span{
+ font-size:clamp(10px,2.85cqw,11px);font-weight:650;line-height:1.15;letter-spacing:-.015em;
+}
+.phone[data-spacing-system="v322"] .bottom-dock button.active span{font-weight:760}
+.phone[data-spacing-system="v322"] .bottom-dock button:focus-visible{outline:2px solid currentColor;outline-offset:-3px}
+.phone[data-spacing-system="v322"] :is(.round-action,.category-open,.day-cell,.heat-day,.expense-periods button,.expression-actions button,.offer-card button,.review-copy button,.wallet-live-details):focus-visible{
+ outline:2px solid var(--nx337-focus);outline-offset:2px;
+}
+.phone[data-spacing-system="v322"] .screen-page>.section-title{margin-top:var(--nx337-section);gap:8px}
+.phone[data-spacing-system="v322"] .section-title h2{gap:8px;font-weight:750}
+.phone[data-spacing-system="v322"] .money-insights{gap:var(--nx337-gap)}
+.phone[data-spacing-system="v322"] .money-insight .insight-head{gap:6px}
+.phone[data-spacing-system="v322"] .money-insight .insight-amount{font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.phone[data-spacing-system="v322"] .expression-actions{align-items:stretch}
+.phone[data-spacing-system="v322"] .expression-actions button{display:flex;align-items:center;justify-content:center;gap:6px;min-width:0}
+.phone[data-spacing-system="v322"] :is(.section-title h2,.transaction-symbol,.offer-icon,.review-glyph,.insight-mark,.round-action) svg{
+ display:block;flex-shrink:0;
+}
+.phone[data-spacing-system="v322"] .screen-page.nx-tab-enter{animation:nx337-page-in 180ms var(--nx337-ease) both}
+@keyframes nx337-page-in{from{opacity:.78;transform:translateY(3px)}to{opacity:1;transform:none}}
+@container(max-width:350px){
+ .phone[data-spacing-system="v322"]{--nx337-gap:8px;--nx337-pad:12px}
+}
+@supports not (backdrop-filter:blur(1px)){
+ .phone[data-spacing-system="v322"]{--nx337-film:#f8faf6;--nx337-dock:#1e3025}
+ .phone[data-spacing-system="v322"][data-ui-theme="dark"]{--nx337-film:#16261c;--nx337-dock:#1d2f24}
+}
+@media(prefers-reduced-transparency:reduce){
+ .phone[data-spacing-system="v322"]{--nx337-film:#f8faf6;--nx337-dock:#1e3025}
+ .phone[data-spacing-system="v322"][data-ui-theme="dark"]{--nx337-film:#16261c;--nx337-dock:#1d2f24}
+ .phone[data-spacing-system="v322"][data-page-theme] :is(.week,.transactions,.daily-note,.spending-chart,.calendar-surface,.review-item,.offer-card,.overview:not(.expense-expression),.bottom-dock){backdrop-filter:none;-webkit-backdrop-filter:none}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .screen-page.nx-tab-enter,
+ .phone[data-spacing-system="v322"] .bottom-dock *{animation:none!important;transition:none!important;transform:none}
+ /* Indicator must still move to its destination, even without animation. */
+ .phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{transform:translate3d(calc(var(--active-tab) * 100%),0,0)}
+}
+
+/* V3.40: one moving circular selection surface in a five-slot capsule. */
+.phone[data-spacing-system="v322"]{--nx340-dock-well:rgba(255,255,255,.065);--nx340-dock-selected:#f7faf3;--nx340-dock-dot:#c5d77e}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{--nx340-dock-well:rgba(255,255,255,.075);--nx340-dock-selected:#d9eacc}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator{background:transparent;border:0;box-shadow:none;border-radius:0}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator::before{
+ content:"";position:absolute;width:34px;height:34px;left:50%;top:2px;transform:translateX(-50%);border-radius:50%;background:var(--nx340-dock-selected);box-shadow:0 2px 5px rgba(0,0,0,.12);
+}
+.phone[data-spacing-system="v322"] .bottom-dock .dock-indicator::after{
+ content:"";position:absolute;width:7px;height:7px;left:calc(50% + 11px);top:3px;border-radius:50%;background:var(--nx340-dock-dot);border:1px solid var(--nx337-dock);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button{position:relative;isolation:isolate;gap:4px;color:var(--nx337-dock-ink)}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button:not(.active)::before{
+ content:"";position:absolute;z-index:-1;left:50%;top:2px;transform:translateX(-50%);width:34px;height:34px;border-radius:50%;background:var(--nx340-dock-well);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock button.active{color:var(--nx337-dock-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock button.active .nx-nav-glyph{color:var(--nx337-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock button.active span{color:var(--nx340-dock-selected);font-weight:700}
+.phone[data-spacing-system="v322"] .bottom-dock button:focus-visible{outline-offset:-2px}
+
+/* V3.55 — Navigation Atelier. Keep the 62px shell and the 34px active
+   circle from hom.ai-inspired lineage; remove badge ambiguity and inactive wells.
+   One 34px icon row and one 14px label row; no selected-state layout change. */
+.phone[data-spacing-system="v322"]{
+ --nx355-nav-material:#25372b;--nx355-nav-label:#d5e3d4;
+ --nx355-nav-active:#eef5e7;--nx355-nav-active-ink:#203b29;
+ --nx355-nav-halo:0 2px 5px rgba(9,23,15,.14),0 5px 12px rgba(9,23,15,.10);
+ --nx355-nav-line:rgba(233,245,230,.19);
+}
+.phone[data-spacing-system="v322"][data-ui-theme="dark"]{
+ --nx355-nav-material:#203329;--nx355-nav-label:#c9dbcd;
+ --nx355-nav-active:#d9eacc;--nx355-nav-active-ink:#183522;
+ --nx355-nav-halo:0 2px 5px rgba(0,0,0,.17),0 5px 12px rgba(0,0,0,.18);
+ --nx355-nav-line:rgba(221,242,218,.17);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"]{
+ width:min(360px,calc(100% - 2 * var(--nr-gutter)));height:62px;padding:4px;
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:0;
+ border-radius:31px;background:var(--nx355-nav-material);border:1px solid var(--nx355-nav-line);
+ box-shadow:var(--nx355-nav-halo),inset 0 1px rgba(255,255,255,.09);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator{
+ transition:transform 260ms cubic-bezier(.2,.78,.22,1);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::before{
+ top:1px;width:34px;height:34px;border-radius:50%;background:var(--nx355-nav-active);
+ box-shadow:0 1px 3px rgba(7,21,12,.12);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::after{content:none}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button,
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button.active{
+ display:grid;grid-template-rows:34px 14px;grid-template-columns:minmax(0,1fr);gap:2px;
+ align-content:center;align-items:center;justify-items:center;justify-content:stretch;
+ height:52px;min-height:48px;min-width:48px;padding:0;border-radius:17px;color:var(--nx355-nav-label);
+}
+.phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active)::before{content:none}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button .nx-nav-glyph{
+ grid-row:1;grid-column:1;width:23px;height:23px;align-self:center;justify-self:center;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span,
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
+ grid-row:2;grid-column:1;align-self:center;justify-self:center;
+ font:500 clamp(10px,2.95cqw,11.5px)/1.15 "DM Sans",sans-serif;letter-spacing:-.01em;white-space:nowrap;
+ color:var(--nx355-nav-label);
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
+ color:var(--nx355-nav-active);font-weight:650;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active .nx-nav-glyph{color:var(--nx355-nav-active-ink)}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:focus-visible{outline:2px solid var(--nx355-nav-active);outline-offset:-2px}
+@media(hover:hover) and (pointer:fine){
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active):hover{color:#fff}
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"] button:not(.active):hover span{color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator{transition:none!important;transform:translate3d(calc(var(--active-tab)*100%),0,0)}
+}
+@media(forced-colors:active){
+ .phone[data-spacing-system="v322"][data-page-theme] .bottom-dock[data-nav-system="v356"]{border:1px solid ButtonText;background:Canvas;box-shadow:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] .dock-indicator::before{background:Highlight;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active .nx-nav-glyph{color:HighlightText;forced-color-adjust:none}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span{color:ButtonText}
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{text-decoration:underline;color:ButtonText}
+}
+
+/* V3.56: larger readable labels and consistent optical silhouette; preserve
+   circular selection, equal slots and the existing 62px layout reserve. */
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button span,
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{
+ font-size:clamp(10px,3.05cqw,12px);letter-spacing:-.025em;
+}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button.active span{font-weight:650}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button .nx-nav-glyph{transition:color 180ms ease,transform 140ms var(--nx337-ease)}
+.phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:active .nx-nav-glyph{transform:scale(.92)}
+@media(prefers-reduced-motion:reduce){
+ .phone[data-spacing-system="v322"] .bottom-dock[data-nav-system="v356"] button:active .nx-nav-glyph{transform:none}
+}

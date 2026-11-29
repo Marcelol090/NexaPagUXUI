@@ -8,7 +8,7 @@ for(const width of [320,390,430,1440]){
    if(await phone.getAttribute('data-ui-theme')!==theme)await page.locator('#themeToggle').click();
    for(const [tab,selectors] of [
     ['home',['.week','.daily-note','.transactions']],['expenses',['.category-v29','.calendar-surface','.expense-expression','.spending-chart']],
-    ['ads',['.overview','.offer-card']],['cards',['.wallet-live','.wallet-selected-summary']],['review',['.overview','.review-item']]]){
+    ['ads',['.overview','.offer-card']],['cards',['.wallet-live','.wallet-selected-summary']],['review',['.overview','.nx-review-queue']]]){
     await page.locator('#dock [data-tab="'+tab+'"]').click();
     const audit=await page.evaluate(selectors=>{
      const sc=document.querySelector('#scroller'),r=sc.getBoundingClientRect(),s=getComputedStyle(sc);
@@ -29,6 +29,8 @@ for(const width of [320,390,430,1440]){
      expect(g.height).toBeLessThanOrEqual(1);expect(g.valueY).toBeLessThanOrEqual(1);
     }
     if(tab==='review'){
+     const queue=await page.locator('.nx-review-queue').evaluate(el=>{const q=el.getBoundingClientRect(),s=getComputedStyle(el);return [...el.querySelectorAll('.review-item')].map(row=>{const r=row.getBoundingClientRect();return {left:Math.abs(r.left-q.left-parseFloat(s.paddingLeft)-parseFloat(s.borderLeftWidth)),right:Math.abs(q.right-r.right-parseFloat(s.paddingRight)-parseFloat(s.borderRightWidth)),overflow:row.scrollWidth-row.clientWidth}})});
+     for(const row of queue){expect(row.left).toBeLessThanOrEqual(2);expect(row.right).toBeLessThanOrEqual(2);expect(row.overflow).toBeLessThanOrEqual(2)}
      const centers=await page.locator('.review-glyph').evaluateAll(els=>els.map(el=>{const b=el.getBoundingClientRect(),g=el.querySelector('svg').getBoundingClientRect();return [Math.abs((b.left+b.width/2)-(g.left+g.width/2)),Math.abs((b.top+b.height/2)-(g.top+g.height/2))]}));
      for(const c of centers)expect(Math.max(...c)).toBeLessThanOrEqual(1);
     }
