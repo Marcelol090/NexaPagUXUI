@@ -13,9 +13,12 @@ for(const width of [320,390,430]){
    await expect(page.locator('.orb-fluid-ghost')).toHaveCount(0,{timeout:3500});
    const panel=kind==='spending'?'#expandedHero':'#orbStoryLayer';
    await expect(page.locator(panel)).toBeVisible();
-   await expect.poll(()=>page.locator(panel).evaluate(el=>document.querySelector('.greeting').getBoundingClientRect().top-el.getBoundingClientRect().bottom)).toBeGreaterThanOrEqual(0);
-   const gap=await page.locator(panel).evaluate(el=>document.querySelector('.greeting').getBoundingClientRect().top-el.getBoundingClientRect().bottom);
-   expect(gap).toBeLessThanOrEqual(30);
+   // A ghost can finish before the layout transition. Sample both bounds
+   // together so an intermediate large positive gap cannot end the wait.
+   await expect.poll(async()=>{
+    const gap=await page.locator(panel).evaluate(el=>document.querySelector('.greeting').getBoundingClientRect().top-el.getBoundingClientRect().bottom);
+    return gap>=0&&gap<=30;
+   }).toBe(true);
    await page.locator('.phone').screenshot({path:info.outputPath(kind+'.png'),animations:'disabled'});
   }
   expect(errors).toEqual([]);
