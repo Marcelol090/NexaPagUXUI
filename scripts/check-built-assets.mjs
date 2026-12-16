@@ -42,3 +42,15 @@ for(const kind of ['income','spending','refund']){
 console.log('Three animated orb assets verified in compiled Vite bundle');
 
 console.log('Compiled CSS contract OK: Visualize 9.37 root, legacy lab and relative assets.');
+
+for (const theme of ['sun', 'moon', 'forest']) {
+  for (const ext of ['poster.webp', 'motion.webm', 'motion.mp4']) {
+    const name = `nexapag-carousel-${theme}-${ext}`;
+    const source = readFileSync(join('assets', name));
+    const built = readFileSync(join(assetDir, name));
+    if (!source.length || !source.equals(built)) {
+      throw new Error(`Carousel asset does not match the original: ${name}`);
+    }
+  }
+}
+console.log('All nine V3.36 carousel assets match the source files.');
