@@ -363,6 +363,7 @@ function showLayer(kind,button,sourceOverride=null,outgoingLayer=null,sourceKind
  '<div class="orb-story-divider"></div><div class="orb-story-foot"><span>'+v.note+'</span>'+
  '<button type="button" class="orb-story-go" data-orb-follow="'+kind+'">'+v.cta+'</button></div></div></article>'+orbControlsMarkup(kind);
  host.append(layer);active={kind,layer,card:layer.querySelector('.orb-story-card'),from};
+ document.getElementById('compactHero')?.setAttribute('inert','');
  const expandedHeight=Math.ceil(layer.getBoundingClientRect().height+8);
  const hostHeight=expandedHeight;
  home().dataset.orbStageHeight=String(hostHeight);
@@ -400,6 +401,7 @@ function closeLayer(follow){
   if(active?.layer!==layer)return;
   layer.remove();active=null;
   home()?.classList.remove('orb-inline-expanded','orb-inline-closing','orb-choreo-running');home()?.style.removeProperty('--orb-target-height');home()?.style.removeProperty('--orb-stage-height');if(home())delete home().dataset.orbStageHeight;
+  document.getElementById('compactHero')?.removeAttribute('inert');
   restoreOrigin();busy=false;transitionDirection='idle';pendingClose=null;
   const next=pendingOpen;if(next)queueMicrotask(launchPendingOpen);
   if(follow==='refund')bridge()?.showMoneyInsight?.('refund',restoreFocus);
@@ -434,6 +436,7 @@ async function openSpending(button,sourceOverride=null,outgoingLayer=null,source
  if(pendingSwitch){flushPendingSwitch();return;}
  const request=pendingClose;pendingClose=null;
  if(request?.kind==='spending')queueMicrotask(()=>closeSpending());
+ else document.getElementById('carouselViewport')?.focus({preventScroll:true});
 }
 async function closeSpending(){
  if(!bridge()?.state?.expanded)return;
@@ -447,10 +450,7 @@ async function closeSpending(){
  home()?.classList.remove('orb-flight-reveal');home()?.classList.add('orb-choreo-running','orb-flight-cover','orb-spending-closing');
  bridge()?.state && (bridge().state.slide=0);
  bridge()?.stopAutoplay?.();
- // V3.4 bridge exposes expand but not collapse: keep original state in sync.
- if(bridge()?.state)bridge().state.expanded=false;
- home()?.classList.remove('hero-expanded');
- document.querySelectorAll('.slide-motion-video').forEach(v=>v.pause());
+ bridge()?.collapse?.();
  await waitFrames();
  if(bridge()?.state?.tab!=='home'||!busy||transitionDirection!=='closing')return;
  const fallback=orbFor('spending')?.querySelector('.orb-bot-art')||orbFor('spending')?.querySelector('.jelly');
@@ -480,16 +480,15 @@ function switchKind(kind){
  if(active){
   outgoing=active.layer;
   outgoing.removeAttribute('id');outgoing.removeAttribute('role');
-  outgoing.setAttribute('aria-hidden','true');
+  outgoing.setAttribute('aria-hidden','true');outgoing.inert=true;
   outgoing.classList.add('orb-story-departing');
   active=null;
   home()?.classList.remove('orb-inline-expanded','orb-inline-closing');
   home()?.style.removeProperty('--orb-target-height');
  }else if(bridge()?.state){
   home()?.classList.add('orb-flight-cover');
-  bridge().state.expanded=false;
-  home()?.classList.remove('hero-expanded','orb-flight-reveal');
-  document.querySelectorAll('.slide-motion-video').forEach(v=>v.pause());
+  bridge().collapse?.();
+  home()?.classList.remove('orb-flight-reveal');
  }
  restoreOrigin();
  const button=orbFor(kind);
