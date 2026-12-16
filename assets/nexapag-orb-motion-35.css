@@ -679,10 +679,10 @@
  transform-origin:center;
 }
 #homePage #compactHero [data-bot-kind="income"] .orb-bot-eye:first-child{
- transform:rotate(-12deg);animation:botIncomeEye 7.3s ease-in-out infinite;
+ transform:rotate(-12deg);animation:none;
 }
 #homePage #compactHero [data-bot-kind="income"] .orb-bot-eye:last-child{
- transform:rotate(12deg);animation:botIncomeEye 7.3s ease-in-out -3.65s infinite;
+ transform:rotate(12deg);animation:none;
 }
 #homePage #compactHero [data-bot-kind="spending"] .orb-bot-face{
  top:38%;left:30%;width:40%;height:10%;gap:22%;
@@ -692,7 +692,7 @@
  border-radius:5px;
  background:rgba(255,249,240,.96);
  transform:rotate(-5deg);
- animation:botSpendEye 6.2s ease-in-out infinite;
+ animation:none;
 }
 #homePage #compactHero [data-bot-kind="spending"] .orb-bot-eye:last-child{
  animation-delay:-3.1s;transform:rotate(5deg);
@@ -702,7 +702,7 @@
 }
 #homePage #compactHero [data-bot-kind="refund"] .orb-bot-eye{
  width:20%;height:83%;
- animation:botRefundEye 8.8s ease-in-out infinite;
+ animation:none;
 }
 #homePage #compactHero [data-bot-kind="refund"] .orb-bot-eye:last-child{
  animation-delay:-4.4s;
